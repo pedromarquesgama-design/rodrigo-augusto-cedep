@@ -1,17 +1,17 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { ShopProvider } from './context/ShopContext';
 import { FilterState } from './types/product';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { CategorySection } from './components/CategorySection';
-import { CommercialSections } from './components/CommercialSections';
 import { CatalogSection } from './components/CatalogSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { CartDrawer } from './components/CartDrawer';
 import { FavoritesDrawer } from './components/FavoritesDrawer';
 import { MobileCategoryDrawer } from './components/MobileCategoryDrawer';
 import { ToastNotification } from './components/ToastNotification';
-import { Footer } from './components/Footer';
+import { Footer, TrustStrip } from './components/Footer';
 import { Case } from '@/components/ui/cases-with-infinite-scroll';
 import { TestimonialsSection } from './components/TestimonialsSection';
 
@@ -96,17 +96,6 @@ const StorefrontContent: React.FC = () => {
     [scrollToCatalog]
   );
 
-  const handleQuickFilterViscosity = useCallback(
-    (visc: string) => {
-      setFilters({
-        ...INITIAL_FILTERS,
-        viscosities: [visc],
-      });
-      scrollToCatalog();
-    },
-    [scrollToCatalog]
-  );
-
   const handleSearchChange = useCallback((q: string) => {
     setFilters((prev) => ({
       ...prev,
@@ -152,10 +141,11 @@ const StorefrontContent: React.FC = () => {
         {/* Official Brand Partners Infinite Scroll Carousel */}
         <Case onSelectBrand={handleSelectBrand} />
 
+        <TrustStrip />
+
         <CategorySection
           selectedCategoryId={filters.categoryId}
           onSelectCategory={handleSelectCategory}
-          onQuickFilterViscosity={handleQuickFilterViscosity}
         />
 
         {/* Complete Filterable Catalog Section placed prominently for fast shopping */}
@@ -167,18 +157,9 @@ const StorefrontContent: React.FC = () => {
 
         {/* Customer Testimonials Infinite Carousel */}
         <TestimonialsSection />
-
-        {/* Homepage Commercial & Brand Sections */}
-        <CommercialSections
-          onSelectBrand={handleSelectBrand}
-          onExploreAllCatalog={() => {
-            handleResetFilters();
-            scrollToCatalog();
-          }}
-        />
       </main>
 
-      <Footer onSelectCategory={handleSelectCategory} />
+      <Footer />
 
       {/* Overlays, Modals & Mobile Navigation */}
       <ProductDetailModal />
@@ -195,9 +176,11 @@ const StorefrontContent: React.FC = () => {
 
 export function App() {
   return (
-    <ShopProvider>
-      <StorefrontContent />
-    </ShopProvider>
+    <MotionConfig reducedMotion="user">
+      <ShopProvider>
+        <StorefrontContent />
+      </ShopProvider>
+    </MotionConfig>
   );
 }
 

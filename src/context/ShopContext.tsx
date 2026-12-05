@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 import { CartItem, Product, ProductVariation } from '../types/product';
 import { PRODUCTS } from '../data/products';
+import { fetchProdutosSupabase } from '../lib/supabase';
 
 const CART_STORAGE_KEY = 'cedep_lubrificantes_cart_v1';
 const FAVORITES_STORAGE_KEY = 'cedep_lubrificantes_favorites_v1';
@@ -13,6 +14,8 @@ export interface ToastMessage {
 }
 
 interface ShopContextValue {
+  products: Product[];
+  isLoadingProducts: boolean;
   cartItems: CartItem[];
   addToCart: (product: Product, variation: ProductVariation, quantity?: number) => void;
   removeFromCart: (cartItemId: string) => void;
@@ -75,6 +78,27 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isMobileCategoriesOpen, setIsMobileCategoriesOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
+  const [isLoadingProducts, setIsLoadingProducts] = useState<boolean>(true);
+
+  useEffect(() => {
+    let active = true;
+    fetchProdutosSupabase()
+      .then((rows) => {
+        if (active && rows.length > 0) {
+          setProducts(rows);
+        }
+      })
+      .catch((err) => {
+        console.error('Erro ao carregar produtos do Supabase:', err);
+      })
+      .finally(() => {
+        if (active) setIsLoadingProducts(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     try {
@@ -146,7 +170,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         'cart'
       );
     },
-    [showToast]
+    [showToast, products]
   );
 
   const removeFromCart = useCallback((cartItemId: string) => {
@@ -205,7 +229,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const toggleFavorite = useCallback(
     (productId: string) => {
-      const prod = PRODUCTS.find((p) => p.id === productId);
+      const prod = products.find((p) => p.id === productId);
       setFavoriteIds((prev) => {
         const exists = prev.includes(productId);
         if (exists) {
@@ -222,7 +246,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       });
     },
-    [showToast]
+    [showToast, products]
   );
 
   const isFavorite = useCallback(
@@ -230,7 +254,7 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [favoriteIds]
   );
 
-  const favoriteProducts = PRODUCTS.filter((p) => favoriteIds.includes(p.id));
+  const favoriteProducts = products.filter((p) => favoriteIds.includes(p.id));
 
   const totalUnits = cartItems.reduce((sum, item) => sum + item.quantity, 0);
   const uniqueProductsCount = cartItems.length;
@@ -238,6 +262,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
   return (
     <ShopContext.Provider
       value={{
+        products,
+        isLoadingProducts,
         cartItems,
         addToCart,
         removeFromCart,

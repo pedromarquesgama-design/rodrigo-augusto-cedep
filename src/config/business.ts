@@ -88,7 +88,7 @@ export function buildWhatsAppQuotationMessage(
 ): string {
   const productLines = items
     .map((item) => {
-      const brandAndName = `${item.product.brand} — ${item.product.name}`;
+      const brandAndName = `${item.product.brand} ${item.product.name}`;
       const varLabel = item.selectedVariation?.label?.trim() || '';
       const showVariation =
         varLabel &&

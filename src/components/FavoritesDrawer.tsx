@@ -1,4 +1,5 @@
 import React from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { X, Heart, ShoppingCart, Trash2, ArrowRight } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { ProductVisual } from './ProductVisual';
@@ -14,20 +15,30 @@ export const FavoritesDrawer: React.FC = () => {
     setIsCartOpen,
   } = useShop();
 
-  if (!isFavoritesOpen) return null;
-
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="favorites-drawer-title"
-      onClick={() => setIsFavoritesOpen(false)}
-    >
-      <div
-        className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-[#E5E7EB]"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {isFavoritesOpen && (
+        <motion.div
+          key="favorites-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="favorites-drawer-title"
+          onClick={() => setIsFavoritesOpen(false)}
+        >
+          <motion.div
+            key="favorites-panel"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl border-l border-[#E5E7EB]"
+            onClick={(e) => e.stopPropagation()}
+          >
         <div className="px-5 py-4 bg-[#202C70] text-white flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Heart className="w-5 h-5 fill-[#D9252A] text-[#D9252A]" aria-hidden="true" />
@@ -139,8 +150,10 @@ export const FavoritesDrawer: React.FC = () => {
             </button>
           </div>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

@@ -1,6 +1,12 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
+  ArrowUpRight,
+  Check,
   Filter,
+  LayoutGrid,
+  Plus,
+  Rows3,
   X,
   Search,
   RotateCcw,
@@ -15,8 +21,8 @@ import {
   PackageSearch,
 } from 'lucide-react';
 import { CATEGORIES, CATEGORY_MAP } from '../data/categories';
-import { PRODUCTS } from '../data/products';
-import { FilterState, ProductVariation } from '../types/product';
+import { useShop } from '../context/ShopContext';
+import { FilterState, Product, ProductVariation } from '../types/product';
 import { extractAvailableFacets, filterAndSortProducts, normalizeCompact } from '../utils/catalogSearch';
 import { ProductCard } from './ProductCard';
 import { CategoryIcon } from './CategoryIcon';
@@ -33,7 +39,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   setFilters,
   onResetFilters,
 }) => {
+  const { products, setSelectedProduct, addToCart } = useShop();
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
+  const [addedId, setAddedId] = useState<string | null>(null);
+  const addedTimerRef = useRef<number>();
   const [expandedGroups, setExpandedGroups] = useState<Record<string, boolean>>({
     categories: true,
     brands: true,
@@ -50,19 +60,21 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 
   // Dynamically extract facets relevant to the selected category
   const facets = React.useMemo(
-    () => extractAvailableFacets(PRODUCTS, filters.categoryId),
-    [filters.categoryId]
+    () => extractAvailableFacets(products, filters.categoryId),
+    [products, filters.categoryId]
   );
 
   // Filtered and sorted products
   const matchingProducts = React.useMemo(
-    () => filterAndSortProducts(PRODUCTS, filters),
-    [filters]
+    () => filterAndSortProducts(products, filters),
+    [products, filters]
   );
 
-  // Pagination: exactly 15 products per page
-  const ITEMS_PER_PAGE = 15;
+  // Pagination: 20 products per page (matches technical table density)
+  const ITEMS_PER_PAGE = 20;
   const [currentPage, setCurrentPage] = useState(1);
+
+  React.useEffect(() => () => window.clearTimeout(addedTimerRef.current), []);
 
   // Reset to first page when any filter changes
   React.useEffect(() => {
@@ -100,6 +112,15 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     if (catalogEl) {
       catalogEl.scrollIntoView({ behavior: 'smooth' });
     }
+  };
+
+  const quickAdd = (p: Product) => {
+    const variation = preferredVariations[p.id] || p.variations[0];
+    if (!variation) return;
+    addToCart(p, variation, 1);
+    setAddedId(p.id);
+    window.clearTimeout(addedTimerRef.current);
+    addedTimerRef.current = window.setTimeout(() => setAddedId(null), 1200);
   };
 
   const activeCategory = filters.categoryId ? CATEGORY_MAP[filters.categoryId] : null;
@@ -169,7 +190,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           onClick={() => toggleGroup('categories')}
           className="w-full flex items-center justify-between text-xs font-extrabold uppercase tracking-wider text-[#17191D] mb-2.5 cursor-pointer"
         >
-          <span>Categoria (15)</span>
+          <span>Categoria ({CATEGORIES.length})</span>
           {expandedGroups.categories ? (
             <ChevronUp className="w-4 h-4 text-[#737780]" aria-hidden="true" />
           ) : (
@@ -182,36 +203,33 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
             <button
               type="button"
               onClick={() => handleCategoryChange(null)}
-              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
-                filters.categoryId === null
-                  ? 'bg-[#202C70] text-white'
-                  : 'text-[#17191D] hover:bg-[#F4F5F7]'
-              }`}
+              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${filters.categoryId === null
+                ? 'bg-[#202C70] text-white'
+                : 'text-[#17191D] hover:bg-[#F4F5F7]'
+                }`}
             >
               <span>Todas as Categorias</span>
-              <span className="font-mono text-[11px] opacity-80">{PRODUCTS.length}</span>
+              <span className="font-mono text-[11px] opacity-80">{products.length}</span>
             </button>
 
             {CATEGORIES.map((cat) => {
               const isSelected = filters.categoryId === cat.id;
-              const count = PRODUCTS.filter((p) => p.categoryId === cat.id).length;
+              const count = products.filter((p) => p.categoryId === cat.id).length;
               return (
                 <button
                   key={cat.id}
                   type="button"
                   onClick={() => handleCategoryChange(cat.id)}
-                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold text-left transition-colors cursor-pointer ${
-                    isSelected
-                      ? 'bg-[#202C70] text-white font-bold'
-                      : 'text-[#17191D] hover:bg-[#F4F5F7]'
-                  }`}
+                  className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-lg text-xs font-semibold text-left transition-colors cursor-pointer ${isSelected
+                    ? 'bg-[#202C70] text-white font-bold'
+                    : 'text-[#17191D] hover:bg-[#F4F5F7]'
+                    }`}
                 >
                   <span className="flex items-center gap-2 truncate">
                     <CategoryIcon
                       iconName={cat.iconName}
-                      className={`w-3.5 h-3.5 shrink-0 ${
-                        isSelected ? 'text-sky-300' : 'text-[#202C70]'
-                      }`}
+                      className={`w-3.5 h-3.5 shrink-0 ${isSelected ? 'text-sky-300' : 'text-[#202C70]'
+                        }`}
                     />
                     <span className="truncate">
                       {cat.number}. {cat.name}
@@ -250,11 +268,10 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     key={value}
                     type="button"
                     onClick={() => toggleArrayFilter('viscosities', value)}
-                    className={`px-2.5 py-1 rounded-md font-mono text-xs font-bold border transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#D9252A] text-white border-[#D9252A]'
-                        : 'bg-[#F4F5F7] hover:bg-[#EEF1FA] text-[#17191D] border-[#E5E7EB]'
-                    }`}
+                    className={`px-2.5 py-1 rounded-md font-mono text-xs font-bold border transition-all cursor-pointer ${active
+                      ? 'bg-[#D9252A] text-white border-[#D9252A]'
+                      : 'bg-[#F4F5F7] hover:bg-[#EEF1FA] text-[#17191D] border-[#E5E7EB]'
+                      }`}
                   >
                     {value} <span className="text-[10px] opacity-75">({count})</span>
                   </button>
@@ -490,321 +507,527 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   );
 
   return (
-    <section id="catalogo-produtos" className="py-10 sm:py-14 bg-[#F4F5F7] border-t border-[#E5E7EB]">
+    <section id="catalogo-produtos" className="py-8 sm:py-12 bg-[#F4F5F7] border-t border-[#E5E7EB]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Top Catalog Banner / Context Header */}
-        <div className="bg-white rounded-xl border border-[#E5E7EB] p-4 sm:p-6 mb-6 shadow-card">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-            <div>
-              <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#17191D]">
-                {activeCategory ? activeCategory.name : 'Todos os Produtos Automotivos'}
-              </h2>
-              <p className="text-xs sm:text-sm text-[#737780] mt-1">
-                {activeCategory
-                  ? activeCategory.description
-                  : 'Explore todas as 85 famílias de produtos, escolha a variação técnica desejada e adicione ao seu carrinho de orçamento.'}
-              </p>
-            </div>
+        {/* Technical Index Header */}
+        <div className="mb-5 flex flex-col gap-3 border-b-2 border-[#17191D] pb-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#D9252A]">
+              CEDEP · Catálogo técnico · desde 1982
+            </p>
+            <h2 className="mt-1.5 text-xl font-extrabold tracking-[-0.02em] text-[#17191D] sm:text-2xl">
+              {activeCategory ? activeCategory.name : 'Tabela completa de produtos'}
+            </h2>
+            <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#5A5D66]">
+              {activeCategory
+                ? activeCategory.description
+                : 'Consulte por código, marca, viscosidade ou aplicação. Monte a lista e receba a confirmação de disponibilidade e valores pelo WhatsApp.'}
+            </p>
+          </div>
+          <p className="font-mono text-[11px] tabular-nums text-[#5A5D66]">
+            <strong className="text-[#17191D]">{matchingProducts.length}</strong> itens · pág. {currentPage}/{totalPages}
+          </p>
+        </div>
 
-            {/* Search & Sort Controls Bar */}
-            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
-              {/* Mobile Filter Trigger */}
+        {/* Search, Filter, Sort & View Mode Toolbar */}
+        <div className="mb-4 flex flex-col gap-2 lg:flex-row lg:items-center">
+          <div className="relative w-full lg:flex-1">
+            <Search
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#737780]"
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={filters.searchQuery}
+              onChange={(e) =>
+                setFilters((prev) => ({ ...prev, searchQuery: e.target.value }))
+              }
+              placeholder="Código, nome, marca"
+              aria-label="Filtrar produtos na listagem"
+              className="h-10 w-full rounded border border-[#D7DAE0] bg-white pl-9 pr-8 text-xs text-[#17191D] focus:border-[#202C70] focus:outline-none"
+            />
+            {filters.searchQuery && (
               <button
                 type="button"
-                onClick={() => setIsMobileFilterOpen(true)}
-                className="lg:hidden inline-flex items-center gap-2 px-3.5 h-10 rounded-lg bg-[#202C70] text-white text-xs font-bold cursor-pointer"
+                onClick={() => setFilters((prev) => ({ ...prev, searchQuery: '' }))}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-[#737780] hover:text-[#17191D] cursor-pointer"
+                aria-label="Limpar termo de busca"
               >
-                <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-                <span>Filtros</span>
-                {activeFilterCount > 0 && (
-                  <span className="px-1.5 py-0.5 rounded-full bg-[#D9252A] text-white text-[10px]">
-                    {activeFilterCount}
-                  </span>
-                )}
+                <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
-
-              {/* Inline Search inside Catalog */}
-              <div className="relative flex-1 sm:flex-initial sm:w-64">
-                <Search
-                  className="w-4 h-4 text-[#737780] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                  aria-hidden="true"
-                />
-                <input
-                  type="search"
-                  value={filters.searchQuery}
-                  onChange={(e) =>
-                    setFilters((prev) => ({ ...prev, searchQuery: e.target.value }))
-                  }
-                  placeholder="Filtrar por nome, marca, SAE..."
-                  aria-label="Filtrar produtos na listagem"
-                  className="w-full h-10 pl-9 pr-8 rounded-lg border border-[#E5E7EB] bg-[#F4F5F7] focus:bg-white focus:border-[#202C70] text-xs sm:text-sm text-[#17191D] focus:outline-none"
-                />
-                {filters.searchQuery && (
-                  <button
-                    type="button"
-                    onClick={() => setFilters((prev) => ({ ...prev, searchQuery: '' }))}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#737780] hover:text-[#17191D] cursor-pointer"
-                    aria-label="Limpar termo de busca"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                )}
-              </div>
-            </div>
+            )}
           </div>
 
-          {/* Active Filters Chips Row */}
-          {activeFilterCount > 0 && (
-            <div className="mt-4 pt-3 border-t border-[#E5E7EB] flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold text-[#737780]">Filtros ativos:</span>
-
-              {activeCategory && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EEF1FA] text-[#202C70] text-xs font-bold">
-                  <span>Cat: {activeCategory.name}</span>
-                  <button
-                    type="button"
-                    onClick={() => handleCategoryChange(null)}
-                    className="hover:text-[#D9252A] cursor-pointer"
-                    aria-label={`Remover filtro de categoria ${activeCategory.name}`}
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
+          <div className="flex items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setIsMobileFilterOpen(true)}
+              className="inline-flex h-10 shrink-0 items-center gap-1.5 rounded border border-[#202C70] bg-[#202C70] px-2.5 sm:px-3 text-[11px] font-bold text-white lg:hidden cursor-pointer"
+            >
+              <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
+              Filtros
+              {activeFilterCount > 0 && (
+                <span className="rounded-sm bg-[#D9252A] px-1.5 py-0.5 text-[10px]">
+                  {activeFilterCount}
                 </span>
               )}
+            </button>
 
-              {filters.searchQuery.trim() && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#FEF2F2] text-[#D9252A] text-xs font-bold">
-                  <span>Busca: "{filters.searchQuery}"</span>
-                  <button
-                    type="button"
-                    onClick={() => setFilters((prev) => ({ ...prev, searchQuery: '' }))}
-                    className="hover:text-[#17191D] cursor-pointer"
-                    aria-label="Remover filtro de busca"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </span>
-              )}
+            <select
+              value={filters.sortBy}
+              onChange={(e) =>
+                setFilters((prev) => ({
+                  ...prev,
+                  sortBy: e.target.value as FilterState['sortBy'],
+                }))
+              }
+              aria-label="Ordenar produtos"
+              className="h-10 min-w-0 cursor-pointer rounded border border-[#D7DAE0] bg-white px-2 sm:px-2.5 text-[11px] font-bold text-[#17191D] focus:border-[#202C70] focus:outline-none"
+            >
+              <option value="relevance">Relevância</option>
+              <option value="alpha-asc">A–Z</option>
+              <option value="alpha-desc">Z–A</option>
+            </select>
 
-              {filters.viscosities.map((v) => (
-                <span
-                  key={v}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#17191D] text-white font-mono text-xs font-bold"
-                >
-                  <span>SAE: {v}</span>
-                  <button
-                    type="button"
-                    onClick={() => toggleArrayFilter('viscosities', v)}
-                    className="hover:text-red-300 cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </span>
-              ))}
-
-              {filters.brands.map((b) => (
-                <span
-                  key={b}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EEF1FA] text-[#202C70] text-xs font-bold"
-                >
-                  <span>Marca: {b}</span>
-                  <button
-                    type="button"
-                    onClick={() => toggleArrayFilter('brands', b)}
-                    className="hover:text-[#D9252A] cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </span>
-              ))}
-
-              {filters.productTypes.map((pt) => (
-                <span
-                  key={pt}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-[#17191D] text-xs font-semibold"
-                >
-                  <span>{pt}</span>
-                  <button
-                    type="button"
-                    onClick={() => toggleArrayFilter('productTypes', pt)}
-                    className="hover:text-[#D9252A] cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </span>
-              ))}
-
-              {filters.specifications.map((sp) => (
-                <span
-                  key={sp}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-[#17191D] text-xs font-semibold"
-                >
-                  <span>{sp}</span>
-                  <button
-                    type="button"
-                    onClick={() => toggleArrayFilter('specifications', sp)}
-                    className="hover:text-[#D9252A] cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </span>
-              ))}
-
-              {filters.applications.map((ap) => (
-                <span
-                  key={ap}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-[#17191D] text-xs font-semibold"
-                >
-                  <span>{ap}</span>
-                  <button
-                    type="button"
-                    onClick={() => toggleArrayFilter('applications', ap)}
-                    className="hover:text-[#D9252A] cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </span>
-              ))}
-
-              {filters.variations.map((vr) => (
-                <span
-                  key={vr}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-[#17191D] text-xs font-semibold"
-                >
-                  <span>{vr}</span>
-                  <button
-                    type="button"
-                    onClick={() => toggleArrayFilter('variations', vr)}
-                    className="hover:text-[#D9252A] cursor-pointer"
-                  >
-                    <X className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                </span>
-              ))}
-
+            <div className="ml-auto inline-flex shrink-0 overflow-hidden rounded border border-[#D7DAE0] bg-white">
               <button
                 type="button"
-                onClick={onResetFilters}
-                className="ml-auto text-xs font-extrabold text-[#D9252A] hover:underline cursor-pointer"
+                onClick={() => setViewMode('table')}
+                aria-pressed={viewMode === 'table'}
+                className={`inline-flex h-10 items-center gap-1.5 px-2.5 sm:px-3 text-[11px] font-bold cursor-pointer ${viewMode === 'table'
+                  ? 'bg-[#17191D] text-white'
+                  : 'text-[#17191D] hover:bg-[#F4F5F7]'
+                  }`}
               >
-                Limpar todos os filtros
+                <Rows3 className="h-3.5 w-3.5" aria-hidden="true" />
+                Tabela
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                aria-pressed={viewMode === 'grid'}
+                className={`inline-flex h-10 items-center gap-1.5 px-2.5 sm:px-3 text-[11px] font-bold cursor-pointer ${viewMode === 'grid'
+                  ? 'bg-[#17191D] text-white'
+                  : 'text-[#17191D] hover:bg-[#F4F5F7]'
+                  }`}
+              >
+                <LayoutGrid className="h-3.5 w-3.5" aria-hidden="true" />
+                Grade
               </button>
             </div>
-          )}
+          </div>
         </div>
+
+        {/* Active Filters Chips Row */}
+        {activeFilterCount > 0 && (
+          <div className="mb-4 flex flex-wrap items-center gap-1.5">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#737780]">
+              Ativos
+            </span>
+
+            {activeCategory && (
+              <span className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 text-[10px] font-bold text-[#202C70]">
+                <span>{activeCategory.name}</span>
+                <button
+                  type="button"
+                  onClick={() => handleCategoryChange(null)}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label={`Remover filtro de categoria ${activeCategory.name}`}
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            )}
+
+            {filters.searchQuery.trim() && (
+              <span className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 text-[10px] font-bold text-[#202C70]">
+                <span>“{filters.searchQuery}”</span>
+                <button
+                  type="button"
+                  onClick={() => setFilters((prev) => ({ ...prev, searchQuery: '' }))}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label="Remover filtro de busca"
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            )}
+
+            {filters.viscosities.map((v) => (
+              <span
+                key={v}
+                className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 font-mono text-[10px] font-bold text-[#202C70]"
+              >
+                <span>{v}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleArrayFilter('viscosities', v)}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label={`Remover viscosidade ${v}`}
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+
+            {filters.brands.map((b) => (
+              <span
+                key={b}
+                className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 text-[10px] font-bold text-[#202C70]"
+              >
+                <span>{b}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleArrayFilter('brands', b)}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label={`Remover marca ${b}`}
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+
+            {filters.productTypes.map((pt) => (
+              <span
+                key={pt}
+                className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 text-[10px] font-bold text-[#202C70]"
+              >
+                <span>{pt}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleArrayFilter('productTypes', pt)}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label={`Remover tipo ${pt}`}
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+
+            {filters.specifications.map((sp) => (
+              <span
+                key={sp}
+                className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 text-[10px] font-bold text-[#202C70]"
+              >
+                <span>{sp}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleArrayFilter('specifications', sp)}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label={`Remover especificação ${sp}`}
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+
+            {filters.applications.map((ap) => (
+              <span
+                key={ap}
+                className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 text-[10px] font-bold text-[#202C70]"
+              >
+                <span>{ap}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleArrayFilter('applications', ap)}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label={`Remover aplicação ${ap}`}
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+
+            {filters.variations.map((vr) => (
+              <span
+                key={vr}
+                className="inline-flex items-center gap-1 rounded-sm border border-[#202C70]/25 bg-[#EEF1FA] px-2 py-0.5 text-[10px] font-bold text-[#202C70]"
+              >
+                <span>{vr}</span>
+                <button
+                  type="button"
+                  onClick={() => toggleArrayFilter('variations', vr)}
+                  className="text-[#202C70]/60 hover:text-[#D9252A] cursor-pointer"
+                  aria-label={`Remover variação ${vr}`}
+                >
+                  <X className="h-2.5 w-2.5" aria-hidden="true" />
+                </button>
+              </span>
+            ))}
+
+            <button
+              type="button"
+              onClick={onResetFilters}
+              className="ml-auto text-[11px] font-bold text-[#D9252A] hover:underline cursor-pointer"
+            >
+              Limpar todos
+            </button>
+          </div>
+        )}
 
         {/* Main Two-Column Catalog Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Desktop Sidebar (3 cols) */}
-          <aside className="hidden lg:block lg:col-span-3 bg-white rounded-xl border border-[#E5E7EB] p-5 shadow-card sticky top-36">
+          <aside className="hidden lg:block lg:col-span-3 bg-white rounded-md border border-[#D7DAE0] p-4 sticky top-28">
             {renderFilterSidebarContent()}
           </aside>
 
-          {/* Product Grid Area (9 cols) */}
-          <div className="lg:col-span-9">
-            {/* Results Counter Bar */}
-            <div className="flex items-center justify-between mb-4 px-1">
-              <p className="text-xs sm:text-sm text-[#737780]">
-                Exibindo{' '}
-                <strong className="font-extrabold text-[#17191D]">
-                  {matchingProducts.length === 0
-                    ? 0
-                    : `${startIndex + 1}–${Math.min(startIndex + ITEMS_PER_PAGE, matchingProducts.length)}`}
-                </strong>{' '}
-                de{' '}
-                <strong className="font-extrabold text-[#17191D]">
-                  {matchingProducts.length}
-                </strong>{' '}
-                {matchingProducts.length === 1
-                  ? 'produto encontrado'
-                  : 'produtos encontrados'}
-              </p>
-
-              <span className="text-xs text-[#737780] hidden sm:inline">
-                Página {currentPage} de {totalPages}
-              </span>
-            </div>
-
+          {/* Product Table / Grid Area (9 cols) */}
+          <div className="min-w-0 lg:col-span-9">
             {matchingProducts.length > 0 ? (
               <>
-                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5">
-                  {paginatedProducts.map((product) => (
-                    <ProductCard key={product.id} product={product} preferredVariation={preferredVariations[product.id]} />
-                  ))}
-                </div>
+                {viewMode === 'grid' ? (
+                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                    {paginatedProducts.map((product) => (
+                      <ProductCard
+                        key={product.id}
+                        product={product}
+                        preferredVariation={preferredVariations[product.id]}
+                        compact
+                      />
+                    ))}
+                  </div>
+                ) : (
+                  <>
+                    {/* Desktop Technical Table */}
+                    <div className="hidden overflow-hidden rounded-md border border-[#D7DAE0] bg-white md:block">
+                      <div className="overflow-x-auto">
+                        <table className="w-full min-w-[820px] border-collapse text-left">
+                          <thead>
+                            <tr className="border-b border-[#D7DAE0] bg-[#F8F9FB] font-mono text-[10px] uppercase tracking-[0.08em] text-[#737780]">
+                              <th className="px-3 py-2.5 font-bold">Código</th>
+                              <th className="px-3 py-2.5 font-bold">Produto</th>
+                              <th className="px-3 py-2.5 font-bold">Família</th>
+                              <th className="px-3 py-2.5 font-bold">SAE</th>
+                              <th className="px-3 py-2.5 font-bold">Embalagem</th>
+                              <th className="px-3 py-2.5 font-bold">Aplicação</th>
+                              <th className="px-3 py-2.5 text-right font-bold">Ações</th>
+                            </tr>
+                          </thead>
+                          <tbody className="divide-y divide-[#EDEEF1]">
+                            {paginatedProducts.map((p) => (
+                              <tr key={p.id} className="group transition-colors hover:bg-[#F8F9FB]">
+                                <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[11px] text-[#737780]">
+                                  {p.code}
+                                </td>
+                                <td className="px-3 py-2.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => setSelectedProduct(p)}
+                                    title={p.name}
+                                    className="line-clamp-2 text-left text-[13px] font-bold leading-snug text-[#17191D] group-hover:text-[#202C70] cursor-pointer"
+                                  >
+                                    {p.name}
+                                  </button>
+                                  <span className="block text-[11px] text-[#737780]">{p.brand}</span>
+                                </td>
+                                <td className="max-w-[180px] truncate px-3 py-2.5 text-xs text-[#5A5D66]">
+                                  {p.categoryName}
+                                </td>
+                                <td className="whitespace-nowrap px-3 py-2.5">
+                                  {p.viscosities.slice(0, 2).map((v) => (
+                                    <span
+                                      key={v}
+                                      className="mr-1 inline-block rounded-sm border border-[#D7DAE0] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#202C70]"
+                                    >
+                                      {v}
+                                    </span>
+                                  ))}
+                                  {!p.viscosities.length && (
+                                    <span className="font-mono text-[11px] text-[#9BA0AA]">—</span>
+                                  )}
+                                </td>
+                                <td className="whitespace-nowrap px-3 py-2.5 font-mono text-[11px] text-[#5A5D66]">
+                                  {p.packaging}
+                                </td>
+                                <td className="max-w-[200px] truncate px-3 py-2.5 text-[11px] text-[#5A5D66]">
+                                  {p.application}
+                                </td>
+                                <td className="whitespace-nowrap px-3 py-2.5">
+                                  <div className="flex items-center justify-end gap-1">
+                                    <button
+                                      type="button"
+                                      onClick={() => setSelectedProduct(p)}
+                                      aria-label={`Abrir ficha de ${p.name}`}
+                                      className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#D7DAE0] text-[#202C70] transition-colors hover:border-[#202C70] cursor-pointer"
+                                    >
+                                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={() => quickAdd(p)}
+                                      aria-label={`Adicionar ${p.name} ao orçamento`}
+                                      className={`inline-flex h-8 items-center gap-1 rounded px-2 text-[10px] font-extrabold uppercase tracking-wider text-white transition-colors cursor-pointer ${addedId === p.id
+                                        ? 'bg-emerald-600'
+                                        : 'bg-[#D9252A] hover:bg-[#B81D22]'
+                                        }`}
+                                    >
+                                      {addedId === p.id ? (
+                                        <Check className="h-3 w-3" aria-hidden="true" />
+                                      ) : (
+                                        <Plus className="h-3 w-3" aria-hidden="true" />
+                                      )}
+                                      Orçar
+                                    </button>
+                                  </div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+
+                    {/* Mobile Compact Technical List */}
+                    <ul className="divide-y divide-[#E5E7EB] overflow-hidden rounded-md border border-[#D7DAE0] bg-white md:hidden">
+                      {paginatedProducts.map((p) => (
+                        <li key={p.id} className="p-3">
+                          <div className="flex items-start justify-between gap-2">
+                            <button
+                              type="button"
+                              onClick={() => setSelectedProduct(p)}
+                              className="min-w-0 text-left cursor-pointer"
+                            >
+                              <span className="block font-mono text-[10px] text-[#737780]">
+                                {p.code} · {p.brand}
+                              </span>
+                              <span
+                                title={p.name}
+                                className="mt-0.5 line-clamp-2 text-[13px] font-bold leading-snug text-[#17191D]"
+                              >
+                                {p.name}
+                              </span>
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => quickAdd(p)}
+                              aria-label={`Adicionar ${p.name} ao orçamento`}
+                              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-white transition-colors cursor-pointer ${addedId === p.id
+                                ? 'bg-emerald-600'
+                                : 'bg-[#D9252A] hover:bg-[#B81D22]'
+                                }`}
+                            >
+                              {addedId === p.id ? (
+                                <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                              ) : (
+                                <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                              )}
+                            </button>
+                          </div>
+                          <div className="mt-1.5 flex flex-wrap gap-1">
+                            {p.viscosities.slice(0, 2).map((v) => (
+                              <span
+                                key={v}
+                                className="rounded-sm border border-[#D7DAE0] px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#202C70]"
+                              >
+                                {v}
+                              </span>
+                            ))}
+                            <span className="rounded-sm bg-[#F4F5F7] px-1.5 py-0.5 font-mono text-[10px] text-[#5A5D66]">
+                              {p.packaging}
+                            </span>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
 
                 {/* Pagination Controls */}
                 {totalPages > 1 && (
                   <nav
                     aria-label="Navegação de páginas do catálogo"
-                    className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-wrap items-center justify-between gap-3"
+                    className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-3"
                   >
-                    <button
-                      type="button"
-                      onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
-                      disabled={currentPage === 1}
-                      className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                        currentPage === 1
-                          ? 'border-[#E5E7EB] text-[#A0A4AB] bg-[#F4F5F7] cursor-not-allowed opacity-60'
-                          : 'border-[#E5E7EB] bg-white text-[#17191D] hover:bg-[#F4F5F7] hover:border-[#CBD5E1] shadow-xs active:scale-95'
-                      }`}
-                    >
-                      <ChevronLeft className="w-4 h-4" aria-hidden="true" />
-                      <span>Anterior</span>
-                    </button>
-
                     {/* Numeric Page Buttons */}
-                    <div className="flex items-center gap-1 sm:gap-1.5">
-                      {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => {
-                        const isCurrent = page === currentPage;
-                        const isNearby = Math.abs(page - currentPage) <= 1;
-                        const isFirstOrLast = page === 1 || page === totalPages;
+                    <div className="flex w-full sm:w-auto items-center justify-center gap-1 sm:gap-1.5">
+                      {(() => {
+                        const items: (number | 'left-ellipsis' | 'right-ellipsis')[] = [];
+                        if (totalPages <= 8) {
+                          for (let p = 1; p <= totalPages; p++) items.push(p);
+                        } else if (currentPage <= 4) {
+                          items.push(1, 2, 3, 4, 5, 6, 'right-ellipsis', totalPages);
+                        } else if (currentPage >= totalPages - 3) {
+                          items.push(
+                            1,
+                            'left-ellipsis',
+                            totalPages - 5,
+                            totalPages - 4,
+                            totalPages - 3,
+                            totalPages - 2,
+                            totalPages - 1,
+                            totalPages
+                          );
+                        } else {
+                          items.push(
+                            1,
+                            'left-ellipsis',
+                            currentPage - 1,
+                            currentPage,
+                            currentPage + 1,
+                            'right-ellipsis',
+                            totalPages
+                          );
+                        }
 
-                        if (!isNearby && !isFirstOrLast) {
-                          if (page === currentPage - 2 || page === currentPage + 2) {
+                        return items.map((item) => {
+                          if (typeof item !== 'number') {
                             return (
                               <span
-                                key={page}
+                                key={item}
                                 className="px-1 text-[#737780] text-xs font-bold select-none"
                               >
                                 ...
                               </span>
                             );
                           }
-                          return null;
-                        }
 
-                        return (
-                          <button
-                            key={page}
-                            type="button"
-                            onClick={() => handlePageChange(page)}
-                            aria-current={isCurrent ? 'page' : undefined}
-                            className={`w-9 h-9 sm:w-10 sm:h-10 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center select-none ${
-                              isCurrent
+                          const isCurrent = item === currentPage;
+                          return (
+                            <button
+                              key={item}
+                              type="button"
+                              onClick={() => handlePageChange(item)}
+                              aria-current={isCurrent ? 'page' : undefined}
+                              className={`min-w-[36px] h-9 sm:min-w-[40px] sm:h-10 px-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all cursor-pointer flex items-center justify-center select-none ${isCurrent
                                 ? 'bg-[#202C70] text-white shadow-sm ring-2 ring-[#202C70]/30'
                                 : 'bg-white border border-[#E5E7EB] text-[#17191D] hover:bg-[#F4F5F7] hover:border-[#CBD5E1]'
-                            }`}
-                          >
-                            {page}
-                          </button>
-                        );
-                      })}
+                                }`}
+                            >
+                              {item}
+                            </button>
+                          );
+                        });
+                      })()}
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
-                      disabled={currentPage === totalPages}
-                      className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer ${
-                        currentPage === totalPages
+                    <div className="flex items-center gap-2 w-full sm:w-auto">
+                      <button
+                        type="button"
+                        onClick={() => handlePageChange(Math.max(currentPage - 1, 1))}
+                        disabled={currentPage === 1}
+                        className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer ${currentPage === 1
                           ? 'border-[#E5E7EB] text-[#A0A4AB] bg-[#F4F5F7] cursor-not-allowed opacity-60'
                           : 'border-[#E5E7EB] bg-white text-[#17191D] hover:bg-[#F4F5F7] hover:border-[#CBD5E1] shadow-xs active:scale-95'
-                      }`}
-                    >
-                      <span>Próxima</span>
-                      <ChevronRight className="w-4 h-4" aria-hidden="true" />
-                    </button>
+                          }`}
+                      >
+                        <ChevronLeft className="w-4 h-4" aria-hidden="true" />
+                        <span>Anterior</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handlePageChange(Math.min(currentPage + 1, totalPages))}
+                        disabled={currentPage === totalPages}
+                        className={`flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-lg border text-xs sm:text-sm font-bold transition-all cursor-pointer ${currentPage === totalPages
+                          ? 'border-[#E5E7EB] text-[#A0A4AB] bg-[#F4F5F7] cursor-not-allowed opacity-60'
+                          : 'border-[#E5E7EB] bg-white text-[#17191D] hover:bg-[#F4F5F7] hover:border-[#CBD5E1] shadow-xs active:scale-95'
+                          }`}
+                      >
+                        <span>Próxima</span>
+                        <ChevronRight className="w-4 h-4" aria-hidden="true" />
+                      </button>
+                    </div>
                   </nav>
                 )}
               </>
@@ -850,47 +1073,65 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
       </div>
 
       {/* Mobile Slide-Over Filter Drawer */}
-      {isMobileFilterOpen && (
-        <div className="fixed inset-0 z-50 lg:hidden bg-black/60 backdrop-blur-xs flex justify-end">
-          <div className="w-full max-w-sm bg-white h-full flex flex-col shadow-2xl">
-            <div className="p-4 bg-[#202C70] text-white flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
-                <span className="font-extrabold text-sm uppercase tracking-wider">
-                  Filtrar Catálogo ({matchingProducts.length})
-                </span>
+      <AnimatePresence>
+        {isMobileFilterOpen && (
+          <motion.div
+            key="catalog-filter-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setIsMobileFilterOpen(false)}
+            className="fixed inset-0 z-50 lg:hidden bg-black/60 backdrop-blur-xs flex justify-end"
+          >
+            <motion.div
+              key="catalog-filter-panel"
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-sm bg-white h-full flex flex-col shadow-2xl"
+            >
+              <div className="p-4 bg-[#202C70] text-white flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <SlidersHorizontal className="w-4 h-4" aria-hidden="true" />
+                  <span className="font-extrabold text-sm uppercase tracking-wider">
+                    Filtrar Catálogo ({matchingProducts.length})
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFilterOpen(false)}
+                  className="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+                  aria-label="Fechar filtros"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsMobileFilterOpen(false)}
-                className="p-1.5 rounded-lg bg-white/10 text-white"
-                aria-label="Fechar filtros"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
 
-            <div className="flex-1 overflow-y-auto p-4">{renderFilterSidebarContent()}</div>
+              <div className="flex-1 overflow-y-auto p-4">{renderFilterSidebarContent()}</div>
 
-            <div className="p-4 border-t border-[#E5E7EB] bg-[#F4F5F7] flex items-center gap-2.5">
-              <button
-                type="button"
-                onClick={onResetFilters}
-                className="flex-1 h-11 rounded-lg border border-[#E5E7EB] bg-white text-[#17191D] font-bold text-xs uppercase"
-              >
-                Limpar
-              </button>
-              <button
-                type="button"
-                onClick={() => setIsMobileFilterOpen(false)}
-                className="flex-1 h-11 rounded-lg bg-[#D9252A] text-white font-extrabold text-xs uppercase"
-              >
-                Ver {matchingProducts.length} Produtos
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+              <div className="p-4 border-t border-[#E5E7EB] bg-[#F4F5F7] flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={onResetFilters}
+                  className="flex-1 h-11 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F4F5F7] text-[#17191D] font-bold text-xs uppercase cursor-pointer"
+                >
+                  Limpar
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFilterOpen(false)}
+                  className="flex-1 h-11 rounded-lg bg-[#D9252A] hover:bg-[#B81D22] text-white font-extrabold text-xs uppercase cursor-pointer"
+                >
+                  Ver {matchingProducts.length} Produtos
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

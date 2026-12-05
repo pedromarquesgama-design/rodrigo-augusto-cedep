@@ -1,4 +1,5 @@
 import React from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { X, Layers, ArrowRight } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
@@ -16,30 +17,40 @@ export const MobileCategoryDrawer: React.FC<MobileCategoryDrawerProps> = ({
 }) => {
   const { isMobileCategoriesOpen, setIsMobileCategoriesOpen } = useShop();
 
-  if (!isMobileCategoriesOpen) return null;
-
   const handleChoose = (catId: string | null) => {
     onSelectCategory(catId);
     setIsMobileCategoriesOpen(false);
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-black/60 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="mobile-cat-title"
-      onClick={() => setIsMobileCategoriesOpen(false)}
-    >
-      <div
-        className="w-full max-h-[85vh] bg-white rounded-t-2xl flex flex-col shadow-2xl overflow-hidden"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {isMobileCategoriesOpen && (
+        <motion.div
+          key="mobile-cat-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end bg-black/60 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mobile-cat-title"
+          onClick={() => setIsMobileCategoriesOpen(false)}
+        >
+          <motion.div
+            key="mobile-cat-sheet"
+            initial={{ y: '100%' }}
+            animate={{ y: 0 }}
+            exit={{ y: '100%' }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-h-[85vh] bg-white rounded-t-2xl flex flex-col shadow-2xl overflow-hidden"
+            onClick={(e) => e.stopPropagation()}
+          >
         <div className="px-5 py-4 bg-[#202C70] text-white flex items-center justify-between">
           <div className="flex items-center gap-2">
             <Layers className="w-5 h-5 text-sky-300" aria-hidden="true" />
             <h2 id="mobile-cat-title" className="text-sm font-extrabold uppercase tracking-wider">
-              Departamentos CEDEP (15 Categorias)
+              Departamentos CEDEP ({CATEGORIES.length} Categorias)
             </h2>
           </div>
           <button
@@ -104,8 +115,10 @@ export const MobileCategoryDrawer: React.FC<MobileCategoryDrawerProps> = ({
             })}
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

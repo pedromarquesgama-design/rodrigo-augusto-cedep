@@ -42,7 +42,7 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
       <div className={`relative flex items-center justify-center overflow-hidden ${sizeClasses} ${className}`}>
         <img
           src={customImageUrl}
-          alt={`${product.brand} — ${product.name}`}
+          alt={`${product.brand} ${product.name}`}
           loading="lazy"
           onError={() => setImgError(true)}
           style={imgMaxDimensions}

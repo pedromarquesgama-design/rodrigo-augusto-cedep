@@ -1,32 +1,43 @@
-import React from 'react';
-import { Gauge } from 'lucide-react';
+import React, { useMemo } from 'react';
 import { CATEGORIES } from '../data/categories';
-import { PRODUCTS } from '../data/products';
+import { useShop } from '../context/ShopContext';
+import { CategoryIcon } from './CategoryIcon';
 
 interface CategorySectionProps {
   selectedCategoryId: string | null;
   onSelectCategory: (catId: string | null) => void;
-  onQuickFilterViscosity?: (visc: string) => void;
 }
 
 export const CategorySection: React.FC<CategorySectionProps> = ({
   selectedCategoryId,
   onSelectCategory,
-  onQuickFilterViscosity,
 }) => {
+  const { products } = useShop();
+
+  const counts = useMemo(() => {
+    const map = new Map<string, number>();
+    products.forEach((p) => map.set(p.categoryId, (map.get(p.categoryId) || 0) + 1));
+    return map;
+  }, [products]);
+
   return (
     <section id="categorias-grid" className="py-7 sm:py-10 bg-[#F4F5F7]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="mb-4 sm:mb-5 text-center">
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#17191D]">
-            Navegue por Categoria de Produto
+        <div className="mb-3 sm:mb-4 flex items-end justify-between gap-3">
+          <h2 className="text-base sm:text-xl font-extrabold text-[#17191D]">
+            Departamentos
           </h2>
+          <button
+            type="button"
+            onClick={() => onSelectCategory(null)}
+            className="text-xs font-bold text-[#202C70] hover:text-[#D9252A] cursor-pointer"
+          >
+            Ver tudo
+          </button>
         </div>
 
-        {/* Categories Pills Grid (Matching Reference Design, without Kits de Revisão) */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5 sm:gap-3.5">
-          {CATEGORIES.filter((cat) => cat.id !== 'kits-de-revisao').map((cat) => {
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {CATEGORIES.map((cat) => {
             const isActive = selectedCategoryId === cat.id;
 
             return (
@@ -34,42 +45,33 @@ export const CategorySection: React.FC<CategorySectionProps> = ({
                 key={cat.id}
                 type="button"
                 onClick={() => onSelectCategory(isActive ? null : cat.id)}
-                className={`group relative flex items-center justify-center text-center px-3.5 sm:px-4 h-[50px] sm:h-[54px] rounded-[14px] sm:rounded-[16px] border transition-all duration-200 cursor-pointer select-none ${
+                className={`group flex items-center gap-2.5 rounded-lg border bg-white p-3 text-left transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-card-hover active:scale-[0.98] cursor-pointer select-none ${
                   isActive
-                    ? 'bg-[#D9252A] text-white border-[#D9252A] shadow-md ring-2 ring-[#D9252A]/30 scale-[1.02]'
-                    : 'bg-white text-[#17191D] border-[#E2E8F0] hover:border-[#F87171]/70 hover:bg-[#FFF8F8] hover:text-[#D9252A] shadow-xs hover:shadow-sm'
+                    ? 'border-[#202C70] ring-1 ring-[#202C70]/25 shadow-sm'
+                    : 'border-[#E5E7EB] hover:border-[#202C70]/40'
                 }`}
               >
-                <span className="text-[12.5px] sm:text-[13.5px] font-bold leading-tight">
-                  {cat.name}
+                <span
+                  className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition-colors ${
+                    isActive
+                      ? 'bg-[#202C70] text-white'
+                      : 'bg-[#EEF1FA] text-[#202C70] group-hover:bg-[#202C70] group-hover:text-white'
+                  }`}
+                >
+                  <CategoryIcon iconName={cat.iconName} className="h-4 w-4" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block truncate text-[12px] font-bold text-[#17191D]">
+                    {cat.shortName}
+                  </span>
+                  <span className="block font-mono text-[10px] text-[#9BA0AA]">
+                    {counts.get(cat.id) || 0} itens
+                  </span>
                 </span>
               </button>
             );
           })}
         </div>
-
-        {/* Quick Search by Viscosity with same heading style as categories */}
-        {onQuickFilterViscosity && (
-          <div className="mt-8 pt-6 border-t border-[#E5E7EB]">
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#17191D] mb-4 sm:mb-5 text-center">
-              Busca Rápida por Viscosidade
-            </h2>
-            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2 sm:gap-2.5 w-full">
-              {['0W-20', '5W-30', '5W-40', '10W-30', '10W-40', '15W-40', '20W-50', '85W-140'].map(
-                (visc) => (
-                  <button
-                    key={visc}
-                    type="button"
-                    onClick={() => onQuickFilterViscosity(visc)}
-                    className="h-[40px] sm:h-[44px] rounded-[12px] bg-white hover:bg-[#FFF5F5] border border-[#E2E8F0] hover:border-[#D9252A] flex items-center justify-center font-mono text-[12.5px] sm:text-[13.5px] font-bold text-[#17191D] hover:text-[#D9252A] transition-all cursor-pointer shadow-xs hover:shadow-sm active:scale-95"
-                  >
-                    {visc}
-                  </button>
-                )
-              )}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

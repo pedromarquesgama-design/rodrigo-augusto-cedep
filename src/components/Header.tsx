@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   Search,
   ShoppingCart,
@@ -295,8 +296,16 @@ export const Header: React.FC<HeaderProps> = ({
               </form>
 
               {/* Instant Search Autocomplete Dropdown */}
-              {isSearchFocused && (
-                <div className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl border border-[#E5E7EB] shadow-xl overflow-hidden z-50">
+              <AnimatePresence>
+                {isSearchFocused && (
+                  <motion.div
+                    key="desktop-search-dropdown"
+                    initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.98 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl border border-[#E5E7EB] shadow-xl overflow-hidden z-50"
+                  >
                   {localSearch.trim().length < 2 ? (
                     <div className="p-4">
                       <p className="text-xs font-bold uppercase tracking-wider text-[#737780] mb-2.5">
@@ -385,8 +394,9 @@ export const Header: React.FC<HeaderProps> = ({
                       </p>
                     </div>
                   )}
-                </div>
-              )}
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Right Action Controls */}
@@ -507,9 +517,26 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Desktop Navigation Bar removed as requested */}
       {/* Mobile Slide-Down Menu Drawer */}
-      {isMobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 top-[64px] z-50 bg-black/60 backdrop-blur-xs">
-          <div className="bg-white w-full max-h-[calc(100vh-64px)] overflow-y-auto border-b border-[#E5E7EB] shadow-2xl p-4 space-y-4">
+      <AnimatePresence>
+        {isMobileMenuOpen && (
+          <motion.div
+            key="mobile-menu-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden fixed inset-0 top-[64px] z-50 bg-black/60 backdrop-blur-xs"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
+            <motion.div
+              key="mobile-menu-panel"
+              initial={{ opacity: 0, y: -16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="bg-white w-full max-h-[calc(100vh-64px)] overflow-y-auto border-b border-[#E5E7EB] shadow-2xl p-4 space-y-4"
+            >
             <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-[#202C70]">
@@ -560,11 +587,11 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => {
                   setIsMobileMenuOpen(false);
-                  onNavigateSection('ofertas-oportunidades');
+                  onNavigateSection('categorias-grid');
                 }}
                 className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
               >
-                Ofertas & Kits
+                Departamentos
               </button>
               <button
                 type="button"
@@ -580,7 +607,7 @@ export const Header: React.FC<HeaderProps> = ({
 
             <div>
               <p className="text-xs font-bold uppercase tracking-wider text-[#737780] mb-2">
-                Departamentos (15 Categorias)
+                Departamentos ({CATEGORIES.length} Categorias)
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                 {CATEGORIES.map((cat) => (
@@ -612,14 +639,30 @@ export const Header: React.FC<HeaderProps> = ({
                 <span>Falar com Equipe no WhatsApp</span>
               </a>
             </div>
-          </div>
-        </div>
-      )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Mobile Search Overlay Modal (Triggered by the magnifying glass button) */}
-      {isSearchModalOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex flex-col pointer-events-auto">
-          <div className="bg-white p-4 shadow-2xl border-b border-[#E5E7EB]">
+      <AnimatePresence>
+        {isSearchModalOpen && (
+          <motion.div
+            key="mobile-search-backdrop"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-sm flex flex-col pointer-events-auto"
+          >
+            <motion.div
+              key="mobile-search-panel"
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              className="bg-white p-4 shadow-2xl border-b border-[#E5E7EB]"
+            >
             {/* Search Input Form */}
             <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
               <div className="relative flex-1">
@@ -761,15 +804,16 @@ export const Header: React.FC<HeaderProps> = ({
                 </button>
               </div>
             )}
-          </div>
-          {/* Backdrop tap to close */}
-          <div
-            className="flex-1 cursor-pointer"
-            onClick={() => setIsSearchModalOpen(false)}
-            aria-label="Fechar busca"
-          />
-        </div>
-      )}
+            </motion.div>
+            {/* Backdrop tap to close */}
+            <div
+              className="flex-1 cursor-pointer"
+              onClick={() => setIsSearchModalOpen(false)}
+              aria-label="Fechar busca"
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   );
 };

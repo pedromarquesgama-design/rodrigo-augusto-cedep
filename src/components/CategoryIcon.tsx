@@ -15,6 +15,7 @@ import {
   Filter,
   Wrench,
   PaintBucket,
+  Factory,
   Box,
 } from 'lucide-react';
 
@@ -55,6 +56,8 @@ export const CategoryIcon: React.FC<CategoryIconProps> = ({ iconName, className 
       return <Wrench className={className} aria-hidden="true" />;
     case 'PaintBucket':
       return <PaintBucket className={className} aria-hidden="true" />;
+    case 'Factory':
+      return <Factory className={className} aria-hidden="true" />;
     default:
       return <Box className={className} aria-hidden="true" />;
   }

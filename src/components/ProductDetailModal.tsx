@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   X,
   ShoppingCart,
@@ -47,33 +48,45 @@ export const ProductDetailModal: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProduct, setSelectedProduct]);
 
-  if (!selectedProduct) return null;
-
-  const fav = isFavorite(selectedProduct.id);
-  const activeVar = selectedVariation || selectedProduct.variations[0];
+  const fav = selectedProduct ? isFavorite(selectedProduct.id) : false;
+  const activeVar = selectedProduct ? selectedVariation || selectedProduct.variations[0] : null;
   const hasCustomPhoto = Boolean(
-    (activeVar && getVariationImage(activeVar.id)) || getCustomProductImage(selectedProduct.id, selectedProduct.image)
+    selectedProduct &&
+      ((activeVar && getVariationImage(activeVar.id)) ||
+        getCustomProductImage(selectedProduct.id, selectedProduct.image))
   );
 
   const handleAddToCart = () => {
-    if (!activeVar) return;
+    if (!selectedProduct || !activeVar) return;
     addToCart(selectedProduct, activeVar, quantity);
     setAddedFeedback(true);
     setTimeout(() => setAddedFeedback(false), 1800);
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-1.5 sm:p-4 md:p-6 lg:p-8 bg-black/65 backdrop-blur-xs overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="modal-product-title"
-      onClick={() => setSelectedProduct(null)}
-    >
-      <div
-        className="relative w-full max-w-5xl bg-white rounded-2xl border border-[#E5E7EB] shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {selectedProduct && (
+        <motion.div
+          key="product-detail-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex items-center justify-center p-1.5 sm:p-4 md:p-6 lg:p-8 bg-black/65 backdrop-blur-xs overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-product-title"
+          onClick={() => setSelectedProduct(null)}
+        >
+          <motion.div
+            key={selectedProduct.id}
+            initial={{ opacity: 0, scale: 0.95, y: 16 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 12 }}
+            transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            className="relative w-full max-w-5xl bg-white rounded-2xl border border-[#E5E7EB] shadow-2xl overflow-hidden my-auto max-h-[94vh] flex flex-col"
+            onClick={(e) => e.stopPropagation()}
+          >
         {/* Top Modal Bar */}
         <div className="px-5 py-3.5 bg-[#17191D] text-white flex items-center justify-between gap-4 border-b border-white/10 shrink-0">
           <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider truncate">
@@ -148,7 +161,7 @@ export const ProductDetailModal: React.FC = () => {
                   id="modal-product-title"
                   className="text-xl sm:text-2xl font-extrabold text-[#17191D] mt-0.5 leading-tight"
                 >
-                  {selectedProduct.brand} — {selectedProduct.name}
+                  {selectedProduct.brand} {selectedProduct.name}
                 </h2>
               </div>
 
@@ -288,8 +301,10 @@ export const ProductDetailModal: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 

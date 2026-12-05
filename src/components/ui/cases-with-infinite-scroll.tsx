@@ -76,11 +76,11 @@ function Case({ onSelectBrand }: CaseProps) {
           >
             <CarouselContent>
               {BRAND_LOGOS.concat(BRAND_LOGOS).map((brand, index) => (
-                <CarouselItem className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/6" key={index}>
+                <CarouselItem className="basis-2/5 sm:basis-1/3 md:basis-1/4 lg:basis-1/6" key={index}>
                   <button
                     type="button"
                     onClick={() => onSelectBrand?.(brand.name)}
-                    className="w-full flex rounded-xl aspect-[3/2] bg-[#F8F9FB] border border-[#E5E7EB] hover:border-[#D9252A]/50 hover:bg-white hover:shadow-md transition-all items-center justify-center p-4 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#202C70]"
+                    className="w-full flex rounded-xl aspect-[3/2] bg-[#F8F9FB] border border-[#E5E7EB] hover:border-[#D9252A]/50 hover:bg-white hover:shadow-card-hover hover:-translate-y-1 active:scale-[0.98] transition-all duration-300 ease-out items-center justify-center p-4 cursor-pointer group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#202C70]"
                     aria-label={`Filtrar produtos da marca ${brand.name}`}
                     title={`Ver produtos da marca ${brand.name}`}
                   >

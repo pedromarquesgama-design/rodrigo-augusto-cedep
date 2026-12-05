@@ -151,6 +151,16 @@ export const CATEGORIES: Category[] = [
     iconName: 'PaintBucket',
     featuredSpecs: ['Arla 32', 'Fluido de Freio DOT 4', 'Tinta Spray / Verniz', 'Anticorrosivo'],
   },
+  {
+    id: 'linha-industrial',
+    number: '16',
+    name: 'Linha Industrial e Tambores',
+    shortName: 'Linha Industrial',
+    slug: 'linha-industrial',
+    description: 'Óleos industriais, fluidos ISO VG e embalagens de 200L/205L para indústrias, frotas e maquinário pesado.',
+    iconName: 'Factory',
+    featuredSpecs: ['Tambores 200L', 'ISO VG', 'Engrenagens Industriais', 'Maquinário Pesado'],
+  },
 ];
 
 export const CATEGORY_MAP: Record<string, Category> = CATEGORIES.reduce((acc, cat) => {

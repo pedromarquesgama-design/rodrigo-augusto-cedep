@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   X,
   ShoppingCart,
@@ -57,8 +58,6 @@ export const CartDrawer: React.FC = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isCartOpen, setIsCartOpen]);
 
-  if (!isCartOpen) return null;
-
   const generatedMessage = buildWhatsAppQuotationMessage(cartItems, customerNotes);
   const whatsappUrl = buildWhatsAppUrl(generatedMessage);
 
@@ -80,17 +79,29 @@ export const CartDrawer: React.FC = () => {
   };
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="cart-drawer-title"
-      onClick={() => setIsCartOpen(false)}
-    >
-      <div
-        className="w-full max-w-lg bg-white h-full flex flex-col shadow-2xl border-l border-[#E5E7EB]"
-        onClick={(e) => e.stopPropagation()}
-      >
+    <AnimatePresence>
+      {isCartOpen && (
+        <motion.div
+          key="cart-backdrop"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cart-drawer-title"
+          onClick={() => setIsCartOpen(false)}
+        >
+          <motion.div
+            key="cart-panel"
+            initial={{ x: '100%' }}
+            animate={{ x: 0 }}
+            exit={{ x: '100%' }}
+            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            className="w-full max-w-lg bg-white h-full flex flex-col shadow-2xl border-l border-[#E5E7EB]"
+            onClick={(e) => e.stopPropagation()}
+          >
         {/* Drawer Header */}
         <div className="px-5 py-4 bg-[#17191D] text-white flex items-center justify-between border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3">
@@ -508,8 +519,10 @@ export const CartDrawer: React.FC = () => {
             </div>
           </>
         )}
-      </div>
-    </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
   );
 };
 
