@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Product, ProductVariation } from '../types/product';
 import { getCustomProductImage, getVariationImage } from '../config/productImages';
 
@@ -18,11 +18,15 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   className = '',
 }) => {
   const [imgError, setImgError] = useState(false);
+  const [imgLoaded, setImgLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
   const variationImageUrl = selectedVariation ? getVariationImage(selectedVariation.id) : undefined;
   const customImageUrl = variationImageUrl || getCustomProductImage(product.id, product.image);
 
   useEffect(() => {
     setImgError(false);
+    const el = imgRef.current;
+    setImgLoaded(Boolean(el && el.complete && el.naturalWidth > 0));
   }, [customImageUrl]);
 
   const sizeClasses = {
@@ -40,13 +44,19 @@ export const ProductVisual: React.FC<ProductVisualProps> = ({
   if (customImageUrl && !imgError) {
     return (
       <div className={`relative flex items-center justify-center overflow-hidden ${sizeClasses} ${className}`}>
+        {!imgLoaded && (
+          <div className="skeleton absolute inset-2 rounded-lg" aria-hidden="true" />
+        )}
         <img
+          ref={imgRef}
           src={customImageUrl}
           alt={`${product.brand} ${product.name}`}
           loading="lazy"
+          onLoad={() => setImgLoaded(true)}
           onError={() => setImgError(true)}
           style={imgMaxDimensions}
-          className="h-full w-full object-contain drop-shadow-sm transition-transform duration-300 group-hover:scale-105 [image-rendering:-webkit-optimize-contrast]"
+          className={`h-full w-full object-contain drop-shadow-sm transition-[opacity,transform] duration-300 ease-out group-hover:scale-105 [image-rendering:-webkit-optimize-contrast] ${imgLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
         />
       </div>
     );

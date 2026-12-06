@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#202C70" />
+  <title>CEDEP — Ficha Técnica | Variação 2</title>
+  <meta name="description" content="Variação de design da CEDEP Lubrificantes: catálogo orientado por especificação técnica." />
+  <link rel="icon" type="image/png" href="/images/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./assets/base.css" />
+  <link rel="stylesheet" href="./assets/v2.css" />
+</head>
+<body data-page="v2" data-dock>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+  <div class="techbar on-dark">
+    <div class="wrap">
+      <span><span class="ic" data-icon="clipboard-check"></span> Catálogo técnico · especificações reais</span>
+      <div class="techbar-links">
+        <span><span class="ic" data-icon="clock"></span> Seg. a sex., horário comercial</span>
+        <a href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> (73) 99199-9147</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="tech-head on-dark">
+    <div class="wrap head-row">
+      <a class="brand" href="#top" aria-label="CEDEP Lubrificantes — início">
+        <span class="logo-plate"><img src="/images/cedep-logo-header.png" alt="CEDEP Lubrificantes" width="200" height="52" /></span>
+      </a>
+      <nav class="head-nav" aria-label="Principal">
+        <a href="#catalogo">Catálogo</a>
+        <a href="#guia">Guia técnico</a>
+        <a href="#duvidas">Dúvidas</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <form class="head-search searchbox" role="search" onsubmit="return false">
+        <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+        <input class="field" type="search" data-search placeholder="SAE, marca ou aplicação" aria-label="Buscar no catálogo" autocomplete="off" />
+      </form>
+      <div class="head-tools">
+        <button type="button" class="tool-btn" data-open-favorites aria-label="Abrir favoritos">
+          <span class="ic" data-icon="heart"></span><span class="tool-count" data-fav-count hidden>0</span>
+        </button>
+        <button type="button" class="cart-btn" data-open-cart aria-label="Abrir orçamento">
+          <span class="ic" data-icon="shopping-bag"></span>
+          <span class="cart-btn-text"><b>Orçamento</b><span data-cart-label>Orçamento vazio</span></span>
+          <span class="tool-count" data-cart-count hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="tech-hero on-dark" id="top">
+      <div class="wrap tech-hero-grid">
+        <div class="tech-copy">
+          <p class="tech-kicker mono">FICHA TÉCNICA · CEDEP DESDE 1982</p>
+          <h1>A especificação certa,<br />direto na ficha.</h1>
+          <p class="tech-sub">Filtre por veículo, viscosidade ou marca e compare aplicação, embalagem e variações antes de pedir o orçamento.</p>
+
+          <form class="tech-search searchbox" role="search" onsubmit="return false">
+            <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+            <input class="field" type="search" data-search placeholder="Ex.: 15W-40 diesel, ATF, 5W-30 sintético..." aria-label="Buscar por especificação" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Consultar</button>
+          </form>
+
+          <div class="vehicle-tabs" role="group" aria-label="Filtrar por veículo">
+            <button type="button" class="vt" data-filter="vehicle" data-value="moto"><span class="ic" data-icon="bike"></span> Moto</button>
+            <button type="button" class="vt" data-filter="vehicle" data-value="carro"><span class="ic" data-icon="car"></span> Carro</button>
+            <button type="button" class="vt" data-filter="vehicle" data-value="pesado"><span class="ic" data-icon="truck"></span> Pesado</button>
+            <button type="button" class="vt" data-filter="vehicle" data-value="oficina"><span class="ic" data-icon="wrench"></span> Oficina</button>
+          </div>
+        </div>
+
+        <aside class="spec-sheet" aria-label="Exemplo de ficha técnica">
+          <div class="spec-sheet-head">
+            <span class="badge badge-red">Ficha 001</span>
+            <span class="mono">CAR-004</span>
+          </div>
+          <div class="spec-sheet-media">
+            <img src="/images/products/shell-helix-hx8.png" alt="Shell Helix HX8 5W-30" width="320" height="320" />
+          </div>
+          <h2>Shell Helix HX8</h2>
+          <dl class="spec-rows">
+            <div><dt>Viscosidade</dt><dd class="mono">5W-30</dd></div>
+            <div><dt>Tipo</dt><dd>Sintético</dd></div>
+            <div><dt>Aplicação</dt><dd>Carros de passeio</dd></div>
+            <div><dt>Embalagem</dt><dd>1L</dd></div>
+            <div><dt>Código</dt><dd class="mono">CAR-004</dd></div>
+          </dl>
+          <div class="spec-sheet-foot">
+            <span class="dot"></span> Linha oficial · disponibilidade sob consulta
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="tech-filterbar" aria-label="Filtros rápidos">
+      <div class="wrap filterbar-row">
+        <span class="filterbar-label"><span class="ic" data-icon="sliders-horizontal"></span> Filtrar</span>
+        <div class="filterbar-group">
+          <span class="filterbar-title">Viscosidade</span>
+          <button type="button" class="chip chip--sm" data-filter="visc" data-value="5W-30">5W-30</button>
+          <button type="button" class="chip chip--sm" data-filter="visc" data-value="5W-40">5W-40</button>
+          <button type="button" class="chip chip--sm" data-filter="visc" data-value="10W-40">10W-40</button>
+          <button type="button" class="chip chip--sm" data-filter="visc" data-value="15W-40">15W-40</button>
+          <button type="button" class="chip chip--sm" data-filter="visc" data-value="20W-50">20W-50</button>
+          <button type="button" class="chip chip--sm" data-filter="visc" data-value="ATF">ATF</button>
+        </div>
+        <div class="filterbar-group filterbar-brand">
+          <span class="filterbar-title">Marca</span>
+          <button type="button" class="chip chip--sm" data-filter="brand" data-value="Mobil">Mobil</button>
+          <button type="button" class="chip chip--sm" data-filter="brand" data-value="Shell">Shell</button>
+          <button type="button" class="chip chip--sm" data-filter="brand" data-value="Castrol">Castrol</button>
+          <button type="button" class="chip chip--sm" data-filter="brand" data-value="Lubrax">Lubrax</button>
+          <button type="button" class="chip chip--sm" data-filter="brand" data-value="Havoline">Havoline</button>
+        </div>
+        <button type="button" class="link-btn filterbar-clear" data-clear data-filter-active hidden>Limpar filtros</button>
+      </div>
+    </section>
+
+    <section class="tech-results" id="catalogo" data-catalog>
+      <div class="wrap">
+        <div class="results-head">
+          <div>
+            <h2>Resultados técnicos</h2>
+            <p><span data-count-label>19 produtos</span> · sem preço fixo: disponibilidade e valores no atendimento.</p>
+          </div>
+          <div class="results-tools">
+            <label class="sort-label" for="sort-v2">Ordenar</label>
+            <select class="select" id="sort-v2" data-sort>
+              <option value="relevance">Relevância</option>
+              <option value="az">A — Z</option>
+              <option value="za">Z — A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-sheet" data-products="all" data-live data-mode="row"></div>
+        <p class="sheet-note"><span class="ic" data-icon="info"></span> Especificações conforme catálogo do fabricante. A equipe confirma a aplicação exata para o seu motor antes do orçamento.</p>
+      </div>
+    </section>
+
+    <section class="guide" id="guia">
+      <div class="wrap">
+        <div class="guide-head">
+          <div>
+            <p class="tech-kicker mono">GUIA DE BALCÃO</p>
+            <h2>Onde cada linha se aplica</h2>
+          </div>
+          <a class="link-arrow" href="#catalogo">Ver todas as linhas <span class="ic" data-icon="arrow-right"></span></a>
+        </div>
+        <div class="guide-grid">
+          <article class="guide-card">
+            <span class="guide-icon"><span class="ic" data-icon="cog"></span></span>
+            <h3>Motor</h3>
+            <p>Óleos para moto 4T/2T, carros de passeio e diesel pesado. Confira a viscosidade SAE e a especificação da montadora.</p>
+            <ul>
+              <li><span class="mono">5W-30</span> carros flex e sintéticos</li>
+              <li><span class="mono">15W-40</span> diesel e frotas</li>
+              <li><span class="mono">20W-50</span> motos e motores antigos</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm" data-filter="category" data-value="oleos-para-carros">Óleos para carros</button>
+          </article>
+          <article class="guide-card">
+            <span class="guide-icon"><span class="ic" data-icon="refresh-cw"></span></span>
+            <h3>Transmissão e hidráulica</h3>
+            <p>ATF, fluidos de direção hidráulica e óleos de engrenagem para câmbio, diferencial e sistemas industriais.</p>
+            <ul>
+              <li><span class="mono">ATF</span> transmissão automática</li>
+              <li><span class="mono">85W-140</span> diferenciais e engrenagens</li>
+              <li><span class="mono">ISO VG 68</span> sistemas hidráulicos</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm" data-filter="category" data-value="hidraulicos-e-transmissao">Hidráulicos e ATF</button>
+          </article>
+          <article class="guide-card">
+            <span class="guide-icon"><span class="ic" data-icon="thermometer-snowflake"></span></span>
+            <h3>Arrefecimento e manutenção</h3>
+            <p>Aditivos de radiador, sprays técnicos, graxas e itens de revisão para a rotina de oficina e frota.</p>
+            <ul>
+              <li><span class="mono">Paraflu</span> aditivo concentrado</li>
+              <li><span class="mono">DOT 4</span> fluido de freio</li>
+              <li><span class="mono">MP 2 / MP 3</span> graxas consistentes</li>
+            </ul>
+            <button type="button" class="btn btn-outline btn-sm" data-filter="category" data-value="sistema-de-arrefecimento">Arrefecimento</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="duvidas">
+      <div class="wrap faq-grid">
+        <div class="faq-copy">
+          <p class="tech-kicker mono">DÚVIDAS DE BALCÃO</p>
+          <h2>Antes de fechar o orçamento</h2>
+          <p>As respostas que a equipe mais repete no atendimento — sem letra miúda.</p>
+          <a class="btn btn-wa" href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> Falar com a equipe</a>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>O catálogo mostra preços?</summary>
+            <p>Não. A CEDEP trabalha com orçamento: você monta a lista e a equipe confirma valores, disponibilidade e condições de entrega pelo WhatsApp.</p>
+          </details>
+          <details>
+            <summary>Como sei qual viscosidade usar?</summary>
+            <p>O manual do veículo indica a SAE e a especificação da montadora. Se estiver em dúvida, envie motor, ano e modelo — a equipe cruza com o catálogo.</p>
+          </details>
+          <details>
+            <summary>Atendem oficinas e frotas?</summary>
+            <p>Sim. Há linhas em balde de 20L, caixas fechadas e itens de revisão para compra recorrente. O atendimento B2B é feito pelo mesmo WhatsApp.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="tech-cta on-dark" id="contato">
+      <div class="wrap tech-cta-grid">
+        <div>
+          <h2>Tem o código ou a especificação em mãos?</h2>
+          <p>Envie para a equipe e receba a confirmação de aplicação, embalagem e disponibilidade.</p>
+        </div>
+        <div class="tech-cta-actions">
+          <a class="btn btn-wa btn-lg" href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> Enviar no WhatsApp</a>
+          <a class="btn btn-white btn-lg" href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> Ligar</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="tech-foot on-dark">
+    <div class="wrap tech-foot-grid">
+      <div class="tech-foot-brand">
+        <span class="logo-plate"><img src="/images/cedep-logo-header.png" alt="CEDEP Lubrificantes" width="200" height="52" /></span>
+        <p>Catálogo técnico de lubrificantes, filtros, aditivos e químicos. Atendimento B2C e B2B desde 1982.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Catálogo</h3>
+        <a href="#catalogo" data-filter="category" data-value="oleos-para-motos">Óleos para Motos</a>
+        <a href="#catalogo" data-filter="category" data-value="oleos-para-carros">Óleos para Carros</a>
+        <a href="#catalogo" data-filter="category" data-value="oleos-pesados-e-engrenagens">Pesados e Engrenagens</a>
+        <a href="#catalogo" data-filter="category" data-value="hidraulicos-e-transmissao">Hidráulicos e ATF</a>
+      </div>
+      <div class="foot-col">
+        <h3>Manutenção</h3>
+        <a href="#catalogo" data-filter="category" data-value="sistema-de-arrefecimento">Arrefecimento</a>
+        <a href="#catalogo" data-filter="category" data-value="sprays-tecnicos-e-manutencao">Sprays Técnicos</a>
+        <a href="#catalogo" data-filter="category" data-value="pecas-de-substituicao">Filtros e Peças</a>
+        <a href="#catalogo" data-filter="category" data-value="ferramentas-e-equipamentos">Ferramentas</a>
+      </div>
+      <div class="foot-col">
+        <h3>Atendimento</h3>
+        <a href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> (73) 99199-9147</a>
+        <a href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> WhatsApp comercial</a>
+        <span><span class="ic" data-icon="clock"></span> Seg. a sex., horário comercial</span>
+        <span><span class="ic" data-icon="map-pin"></span> Atendimento presencial e corporativo</span>
+      </div>
+    </div>
+    <div class="wrap tech-foot-bottom">
+      <p>© 2026 CEDEP Lubrificantes · Desde 1982.</p>
+      <p>Variação 02 — Ficha Técnica.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/icons.js"></script>
+  <script src="./assets/data.js"></script>
+  <script src="./assets/ui.js"></script>
+</body>
+</html>

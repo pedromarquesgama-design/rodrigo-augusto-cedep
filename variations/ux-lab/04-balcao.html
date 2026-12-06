@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#17191D" />
+  <title>CEDEP — Balcão | Variação 4</title>
+  <meta name="description" content="Variação de design da CEDEP Lubrificantes: balcão operacional B2B para montar listas rápido." />
+  <link rel="icon" type="image/png" href="/images/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./assets/base.css" />
+  <link rel="stylesheet" href="./assets/v4.css" />
+</head>
+<body data-page="v4" data-dock>
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+  <div class="opbar on-dark">
+    <div class="wrap">
+      <span class="opbar-status"><span class="opbar-dot"></span> Balcão aberto · seg. a sex., horário comercial</span>
+      <div class="opbar-links">
+        <span class="mono">B2B · FROTAS · OFICINAS</span>
+        <a href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> (73) 99199-9147</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="op-head">
+    <div class="wrap op-head-row">
+      <a class="brand" href="#top" aria-label="CEDEP Lubrificantes — início">
+        <img src="/images/cedep-logo-header.png" alt="CEDEP Lubrificantes" width="220" height="56" />
+      </a>
+      <nav class="op-nav" aria-label="Principal">
+        <a href="#mesa">Mesa</a>
+        <a href="#prateleira">Prateleira</a>
+        <a href="#b2b">B2B</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <form class="op-search searchbox" role="search" onsubmit="return false">
+        <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+        <input class="field" type="search" data-search placeholder="Código, produto, SAE..." aria-label="Buscar no catálogo" autocomplete="off" />
+      </form>
+      <div class="op-tools">
+        <button type="button" class="tool-btn" data-open-favorites aria-label="Abrir favoritos">
+          <span class="ic" data-icon="heart"></span><span class="tool-count" data-fav-count hidden>0</span>
+        </button>
+        <button type="button" class="op-cart" data-open-cart aria-label="Abrir lista de orçamento">
+          <span class="ic" data-icon="clipboard-check"></span>
+          <span>Lista</span>
+          <b class="mono" data-cart-count hidden>0</b>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="mesa" id="mesa" data-catalog>
+      <div class="wrap mesa-grid">
+        <div class="mesa-intro">
+          <p class="op-kicker mono">MESA DE PEDIDO · DESDE 1982</p>
+          <h1>Monte a lista.<br />A gente separa.</h1>
+          <p class="mesa-sub">Escolha a linha, ajuste a quantidade e envie a lista pelo WhatsApp. O balcão confirma disponibilidade, embalagem e valores.</p>
+          <form class="mesa-search searchbox" role="search" onsubmit="return false">
+            <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+            <input class="field" type="search" data-search placeholder="Ex.: Shell 15W-40, filtro, ATF..." aria-label="Buscar no catálogo" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+          <div class="mesa-shortcuts">
+            <span>Atalhos</span>
+            <button type="button" class="chip chip--sm" data-filter="category" data-value="oleos-pesados-e-engrenagens">Linha pesada</button>
+            <button type="button" class="chip chip--sm" data-filter="visc" data-value="15W-40">15W-40</button>
+            <button type="button" class="chip chip--sm" data-filter="visc" data-value="ATF">ATF</button>
+            <button type="button" class="chip chip--sm" data-filter="brand" data-value="Shell">Shell</button>
+            <button type="button" class="chip chip--sm" data-filter="brand" data-value="Mobil">Mobil</button>
+          </div>
+        </div>
+
+        <aside class="ticket" aria-label="Resumo da lista">
+          <div class="ticket-head">
+            <span class="ticket-title"><span class="ic" data-icon="clipboard-check"></span> Lista de orçamento</span>
+            <span class="mono ticket-code">#CEDEP</span>
+          </div>
+          <div class="ticket-body">
+            <div class="ticket-line"><span>Itens</span><b class="mono" data-cart-count hidden>0</b><b class="mono ticket-zero" data-zero>0</b></div>
+            <div class="ticket-line"><span>Modelo</span><b>Orçamento por WhatsApp</b></div>
+            <div class="ticket-line"><span>Atendimento</span><b>Balcão · frotas · oficinas</b></div>
+            <div class="ticket-dash"></div>
+            <p class="ticket-note"><span class="ic" data-icon="info"></span> Sem preço fixo no site: a equipe confirma valores e disponibilidade no atendimento.</p>
+          </div>
+          <div class="ticket-foot">
+            <button type="button" class="btn btn-wa btn-block" data-open-cart><span class="ic" data-icon="message-circle"></span> Revisar e enviar lista</button>
+            <button type="button" class="btn btn-outline btn-sm btn-block" data-open-favorites><span class="ic" data-icon="heart"></span> Itens salvos</button>
+          </div>
+        </aside>
+      </div>
+
+      <div class="wrap op-stats">
+        <div><b class="mono">15</b><span>linhas de produto</span></div>
+        <div><b class="mono">10</b><span>marcas oficiais</span></div>
+        <div><b class="mono">20L</b><span>baldes e galões</span></div>
+        <div><b class="mono">1982</b><span>atendendo o comércio</span></div>
+      </div>
+    </section>
+
+    <section class="prateleira" id="prateleira">
+      <div class="wrap shelf-grid">
+        <aside class="shelf-index" aria-label="Índice de categorias">
+          <div class="shelf-index-head">
+            <h2><span class="ic" data-icon="list"></span> Prateleira</h2>
+            <button type="button" class="link-btn" data-clear>Limpar</button>
+          </div>
+          <nav class="shelf-list" id="shelf-list"></nav>
+          <a class="shelf-wa" href="https://wa.me/5573991999147" target="_blank" rel="noopener">
+            <span class="ic" data-icon="message-circle"></span>
+            <span><b>Pedido recorrente?</b><small>Fale com o balcão</small></span>
+          </a>
+        </aside>
+
+        <div class="shelf-main">
+          <div class="shelf-toolbar">
+            <div>
+              <h2>Itens disponíveis</h2>
+              <p><span data-count-label>19 produtos</span> · ajuste a quantidade e adicione à lista</p>
+            </div>
+            <div class="shelf-tools">
+              <button type="button" class="chip chip--sm" data-filter="visc" data-value="5W-30">5W-30</button>
+              <button type="button" class="chip chip--sm" data-filter="visc" data-value="15W-40">15W-40</button>
+              <button type="button" class="chip chip--sm" data-filter="visc" data-value="20W-50">20W-50</button>
+              <select class="select" id="sort-v4" data-sort aria-label="Ordenar">
+                <option value="relevance">Relevância</option>
+                <option value="az">A — Z</option>
+                <option value="za">Z — A</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="shelf-listview" data-products="all" data-live data-mode="row"></div>
+          <p class="shelf-foot"><span class="ic" data-icon="shield-check"></span> Especificações do catálogo oficial. A equipe confirma a aplicação antes de separar o pedido.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="b2b" id="b2b">
+      <div class="wrap">
+        <div class="b2b-head">
+          <div>
+            <p class="op-kicker mono">ATENDIMENTO B2B</p>
+            <h2>Feito para quem compra toda semana</h2>
+          </div>
+          <a class="btn btn-navy" href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="handshake"></span> Falar com o comercial</a>
+        </div>
+        <div class="b2b-grid">
+          <article>
+            <span class="b2b-icon"><span class="ic" data-icon="refresh-cw"></span></span>
+            <h3>Reposição recorrente</h3>
+            <p>Salve os itens no coração e reenvie a lista quando o estoque da oficina baixar. O orçamento sai do mesmo jeito.</p>
+          </article>
+          <article>
+            <span class="b2b-icon"><span class="ic" data-icon="package-check"></span></span>
+            <h3>Embalagem de trabalho</h3>
+            <p>Linhas em balde de 20L, galão, caixa fechada e unidade. A embalagem certa é confirmada item a item.</p>
+          </article>
+          <article>
+            <span class="b2b-icon"><span class="ic" data-icon="truck"></span></span>
+            <h3>Frota e linha pesada</h3>
+            <p>Óleos diesel 15W-40, graxas, arrefecimento e filtros para caminhão, ônibus e máquina.</p>
+          </article>
+          <article>
+            <span class="b2b-icon"><span class="ic" data-icon="headphones"></span></span>
+            <h3>Indicação técnica</h3>
+            <p>Envie motor, ano e aplicação. O balcão cruza com o catálogo e evita a compra errada.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="op-cta" id="contato">
+      <div class="wrap op-cta-grid">
+        <div>
+          <p class="op-kicker mono">FECHAMENTO</p>
+          <h2>A lista está pronta?</h2>
+          <p>Revise as quantidades, escolha a variação e envie. A equipe responde com valores e disponibilidade.</p>
+        </div>
+        <div class="op-cta-actions">
+          <button type="button" class="btn btn-wa btn-lg" data-open-cart><span class="ic" data-icon="shopping-bag"></span> Abrir minha lista</button>
+          <a class="btn btn-outline btn-lg" href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> Ligar para o balcão</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="op-foot on-dark">
+    <div class="wrap op-foot-grid">
+      <div class="op-foot-brand">
+        <span class="logo-plate"><img src="/images/cedep-logo-header.png" alt="CEDEP Lubrificantes" width="200" height="52" /></span>
+        <p>Balcão de lubrificantes, filtros e químicos para cliente final, oficina e frota. Desde 1982.</p>
+      </div>
+      <div class="foot-col">
+        <h3>Prateleira</h3>
+        <a href="#prateleira" data-filter="category" data-value="oleos-para-carros">Óleos para Carros</a>
+        <a href="#prateleira" data-filter="category" data-value="oleos-pesados-e-engrenagens">Pesados</a>
+        <a href="#prateleira" data-filter="category" data-value="hidraulicos-e-transmissao">Hidráulicos e ATF</a>
+        <a href="#prateleira" data-filter="category" data-value="massas-consistentes-e-graxas">Graxas</a>
+      </div>
+      <div class="foot-col">
+        <h3>Manutenção</h3>
+        <a href="#prateleira" data-filter="category" data-value="sprays-tecnicos-e-manutencao">Sprays Técnicos</a>
+        <a href="#prateleira" data-filter="category" data-value="aditivos-motor-e-combustivel">Aditivos</a>
+        <a href="#prateleira" data-filter="category" data-value="pecas-de-substituicao">Filtros e Peças</a>
+        <a href="#prateleira" data-filter="category" data-value="ferramentas-e-equipamentos">Ferramentas</a>
+      </div>
+      <div class="foot-col">
+        <h3>Contato</h3>
+        <a href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> (73) 99199-9147</a>
+        <a href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> WhatsApp comercial</a>
+        <span><span class="ic" data-icon="clock"></span> Seg. a sex., horário comercial</span>
+        <span><span class="ic" data-icon="map-pin"></span> Atendimento presencial e corporativo</span>
+      </div>
+    </div>
+    <div class="wrap op-foot-bottom">
+      <p>© 2026 CEDEP Lubrificantes · Desde 1982.</p>
+      <p>Variação 04 — Balcão operacional.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/icons.js"></script>
+  <script src="./assets/data.js"></script>
+  <script src="./assets/ui.js"></script>
+  <script>
+    (function () {
+      const D = window.CEDEP_DATA;
+      const counts = {};
+      D.products.forEach((p) => { counts[p.categoryId] = (counts[p.categoryId] || 0) + 1; });
+      document.getElementById('shelf-list').innerHTML = D.categories.map((c) => `
+        <button type="button" class="shelf-item" data-filter="category" data-value="${c.id}">
+          <span class="mono">${c.number}</span>
+          <span class="shelf-name">${c.name}</span>
+          <span class="mono shelf-count">${counts[c.id] || 0}</span>
+        </button>`).join('');
+      // The ticket cannot use two live badges; the zero copy mirrors the count when empty.
+      const zero = document.querySelector('[data-zero]');
+      const sync = () => {
+        const n = window.CEDEP.cartUnits;
+        if (!zero) return;
+        zero.hidden = n > 0;
+      };
+      document.addEventListener('click', () => setTimeout(sync, 30));
+      sync();
+      document.querySelectorAll('[data-icon]').forEach((el) => {
+        if (window.CEDEP_ICONS[el.dataset.icon] && !el.querySelector('svg')) {
+          el.innerHTML = window.icon(el.dataset.icon).replace(/^<span[^>]*>|<\/span>$/g, '');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

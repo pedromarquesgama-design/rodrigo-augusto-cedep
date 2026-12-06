@@ -131,7 +131,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Copyright Bar */}
         <div className="mt-10 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <p>
-            © {new Date().getFullYear()} <strong className="text-white">{BUSINESS_CONFIG.commercialName}</strong> ({BUSINESS_CONFIG.historicalTagline}). Todos os direitos reservados.
+            © {new Date().getFullYear()} <strong className="text-white">Rodrigo Augusto — CEDEP</strong> ({BUSINESS_CONFIG.historicalTagline}). Todos os direitos reservados.
           </p>
           <p className="flex items-center gap-1.5 text-center sm:text-right">
             <span>Desenvolvido por</span>

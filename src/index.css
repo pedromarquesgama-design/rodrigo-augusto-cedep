@@ -41,6 +41,66 @@
   }
 }
 
+@layer components {
+  .btn-add-cart {
+    color: #111317;
+    background: linear-gradient(180deg, #ffd34d 0%, #ffae19 52%, #f57c00 100%);
+    box-shadow: 0 4px 12px -2px rgba(245, 124, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .btn-add-cart:hover {
+    background: linear-gradient(180deg, #ffda66 0%, #ffb72b 52%, #ff850a 100%);
+    box-shadow: 0 8px 18px -3px rgba(245, 124, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+  }
+
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: #e6e9ef;
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.68) 48%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    transform: translateX(-100%);
+    animation: skeleton-shimmer 1.55s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: var(--skeleton-delay, 0ms);
+  }
+}
+
+@keyframes skeleton-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes splash-logo-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes splash-bar-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Custom thin scrollbars for horizontal strips and filter lists */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
@@ -77,6 +137,10 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  .skeleton::after {
+    display: none;
   }
 }
 

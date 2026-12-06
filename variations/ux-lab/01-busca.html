@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#202C70" />
+  <title>CEDEP — Mesa de Consulta | Variação 1</title>
+  <meta name="description" content="Variação de design da CEDEP Lubrificantes: busca e catálogo técnico em uma mesa de consulta." />
+  <link rel="icon" type="image/png" href="/images/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./assets/base.css" />
+  <link rel="stylesheet" href="./assets/v1.css" />
+</head>
+<body data-page="v1">
+  <a class="skip-link" href="#main">Ir para o conteúdo</a>
+
+  <div class="topbar on-dark">
+    <div class="wrap">
+      <span class="topbar-note">Desde 1982 · Catálogo oficial CEDEP</span>
+      <div class="topbar-links">
+        <a href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> (73) 99199-9147</a>
+        <a class="topbar-wa" href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> Atendimento WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-head">
+    <div class="wrap head-row">
+      <a class="brand" href="#top" aria-label="CEDEP Lubrificantes — início">
+        <img src="/images/cedep-logo-header.png" alt="CEDEP Lubrificantes — Desde 1982" width="220" height="56" />
+      </a>
+
+      <form class="head-search searchbox" role="search" onsubmit="return false">
+        <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+        <input class="field" type="search" data-search placeholder="Produto, marca, SAE ou aplicação" aria-label="Buscar no catálogo" autocomplete="off" />
+        <span class="search-hint mono">Enter</span>
+      </form>
+
+      <nav class="head-nav" aria-label="Principal">
+        <a href="#categorias">Categorias</a>
+        <a href="#marcas">Marcas</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <div class="head-tools">
+        <button type="button" class="tool-btn" data-open-favorites aria-label="Abrir favoritos">
+          <span class="ic" data-icon="heart"></span>
+          <span class="tool-count" data-fav-count hidden>0</span>
+        </button>
+        <button type="button" class="cart-btn" data-open-cart aria-label="Abrir orçamento">
+          <span class="ic" data-icon="shopping-bag"></span>
+          <span class="cart-btn-text"><b>Orçamento</b><span data-cart-label>Orçamento vazio</span></span>
+          <span class="tool-count" data-cart-count hidden>0</span>
+        </button>
+        <button type="button" class="menu-btn" aria-label="Abrir menu" aria-expanded="false">
+          <span class="ic" data-icon="menu"></span>
+        </button>
+      </div>
+    </div>
+
+    <form class="mobile-search searchbox" role="search" onsubmit="return false">
+      <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+      <input class="field" type="search" data-search placeholder="Buscar produto, marca, SAE..." aria-label="Buscar no catálogo" autocomplete="off" />
+    </form>
+
+    <nav class="mobile-nav" aria-label="Menu móvel">
+      <a href="#categorias">Categorias</a>
+      <a href="#catalogo">Catálogo completo</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#contato">Contato</a>
+      <a class="mobile-nav-wa" href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> Falar no WhatsApp</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1>O lubrificante certo,<br />sem adivinhar.</h1>
+          <p class="hero-sub">Busque por veículo, aplicação, marca ou viscosidade. A CEDEP mostra as opções e leva sua lista direto para o WhatsApp.</p>
+
+          <form class="hero-search searchbox" role="search" onsubmit="return false">
+            <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+            <input class="field" type="search" data-search placeholder="Ex.: óleo 5W-30, filtro, graxa, ATF..." aria-label="Buscar no catálogo" autocomplete="off" />
+            <button type="submit" class="btn btn-primary">Buscar</button>
+          </form>
+
+          <div class="hero-quick">
+            <span class="hero-quick-label">Mais buscados</span>
+            <button type="button" class="chip chip--sm" data-filter="visc" data-value="5W-30">5W-30</button>
+            <button type="button" class="chip chip--sm" data-filter="visc" data-value="10W-40">10W-40</button>
+            <button type="button" class="chip chip--sm" data-filter="visc" data-value="15W-40">15W-40</button>
+            <button type="button" class="chip chip--sm" data-filter="visc" data-value="20W-50">20W-50</button>
+            <button type="button" class="chip chip--sm" data-filter="visc" data-value="ATF">ATF</button>
+          </div>
+
+          <ul class="hero-facts">
+            <li><span class="ic" data-icon="badge-check"></span> Atendimento técnico</li>
+            <li><span class="ic" data-icon="award"></span> 10 marcas líderes</li>
+            <li><span class="ic" data-icon="message-circle"></span> Orçamento no WhatsApp</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" aria-label="Produtos em destaque">
+          <div class="stage-note mono">BALCÃO TÉCNICO<br />CEDEP · DESDE 1982</div>
+          <div class="stage-card stage-a">
+            <img src="/images/products/mobil-super-moto.png" alt="Mobil Super Moto" width="300" height="300" />
+          </div>
+          <div class="stage-card stage-b">
+            <img src="/images/products/wd-40-produto-multiusos.png" alt="WD-40 Produto Multiusos" width="300" height="300" />
+          </div>
+          <div class="stage-card stage-main">
+            <img src="/images/products/shell-helix-hx8.png" alt="Shell Helix HX8 5W-30" width="420" height="420" />
+            <div class="stage-caption">
+              <span class="mono">SAE 5W-30</span>
+              <span>Sintético · 1L</span>
+            </div>
+          </div>
+          <div class="stage-tag stage-tag-a"><span class="ic" data-icon="layers"></span> 3 variações</div>
+          <div class="stage-tag stage-tag-b"><span class="ic" data-icon="shield-check"></span> Linha oficial</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="utility-strip">
+      <div class="wrap utility-grid">
+        <div><span class="ic" data-icon="headphones"></span><div><b>Atendimento especializado</b><span>Indicação técnica por aplicação</span></div></div>
+        <div><span class="ic" data-icon="award"></span><div><b>Diversidade de marcas</b><span>Mobil, Shell, Castrol, Lubrax e mais</span></div></div>
+        <div><span class="ic" data-icon="clipboard-check"></span><div><b>Orçamento simplificado</b><span>Monte a lista e envie no WhatsApp</span></div></div>
+        <div><span class="ic" data-icon="store"></span><div><b>Desde 1982</b><span>B2C e B2B, presencial e corporativo</span></div></div>
+      </div>
+    </section>
+
+    <section class="section cats" id="categorias">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <h2>Navegue por categoria</h2>
+            <p>Quinze linhas de produto para carro, moto, pesados e oficina.</p>
+          </div>
+          <a class="link-arrow" href="#catalogo">Ver catálogo completo <span class="ic" data-icon="arrow-right"></span></a>
+        </div>
+        <div class="cat-grid" data-categories></div>
+      </div>
+    </section>
+
+    <section class="section catalog" id="catalogo" data-catalog>
+      <div class="wrap">
+        <div class="catalog-head">
+          <div>
+            <h2>Catálogo completo</h2>
+            <p><span data-count-label>20 produtos</span> · valores e disponibilidade confirmados no atendimento.</p>
+          </div>
+          <div class="catalog-tools">
+            <span class="catalog-filter-label" data-filter-active hidden><button type="button" class="link-btn" data-clear>Limpar filtros</button></span>
+            <label class="sort-label" for="sort-v1">Ordenar</label>
+            <select class="select" id="sort-v1" data-sort>
+              <option value="relevance">Relevância</option>
+              <option value="az">A — Z</option>
+              <option value="za">Z — A</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="filters" aria-label="Filtros do catálogo">
+            <div class="filter-head">
+              <h3><span class="ic" data-icon="sliders-horizontal"></span> Filtrar</h3>
+              <button type="button" class="link-btn" data-clear>Limpar</button>
+            </div>
+            <div class="filter-block">
+              <h4>Categoria</h4>
+              <div class="filter-list" data-filter-list="category"></div>
+            </div>
+            <div class="filter-block">
+              <h4>Viscosidade</h4>
+              <div class="filter-chips">
+                <button type="button" class="chip chip--sm" data-filter="visc" data-value="5W-30">5W-30</button>
+                <button type="button" class="chip chip--sm" data-filter="visc" data-value="5W-40">5W-40</button>
+                <button type="button" class="chip chip--sm" data-filter="visc" data-value="10W-30">10W-30</button>
+                <button type="button" class="chip chip--sm" data-filter="visc" data-value="10W-40">10W-40</button>
+                <button type="button" class="chip chip--sm" data-filter="visc" data-value="15W-40">15W-40</button>
+                <button type="button" class="chip chip--sm" data-filter="visc" data-value="20W-50">20W-50</button>
+              </div>
+            </div>
+            <div class="filter-block">
+              <h4>Marca</h4>
+              <div class="filter-chips">
+                <button type="button" class="chip chip--sm" data-filter="brand" data-value="Mobil">Mobil</button>
+                <button type="button" class="chip chip--sm" data-filter="brand" data-value="Shell">Shell</button>
+                <button type="button" class="chip chip--sm" data-filter="brand" data-value="Castrol">Castrol</button>
+                <button type="button" class="chip chip--sm" data-filter="brand" data-value="Lubrax">Lubrax</button>
+                <button type="button" class="chip chip--sm" data-filter="brand" data-value="YPF">YPF</button>
+                <button type="button" class="chip chip--sm" data-filter="brand" data-value="3M">3M</button>
+              </div>
+            </div>
+            <a class="filters-wa" href="https://wa.me/5573991999147" target="_blank" rel="noopener">
+              <span class="ic" data-icon="message-circle"></span>
+              <span><b>Não sabe qual escolher?</b><small>Fale com a equipe técnica</small></span>
+            </a>
+          </aside>
+
+          <div class="results">
+            <div class="active-filters" data-filter-active hidden>
+              <span class="active-filters-label">Filtros ativos</span>
+              <span class="tag tag--navy" data-filter-label="category" data-empty="Todas as categorias"></span>
+              <span class="tag tag--navy" data-filter-label="visc" data-empty="Todas as viscosidades"></span>
+              <span class="tag tag--navy" data-filter-label="brand" data-empty="Todas as marcas"></span>
+              <button type="button" class="link-btn" data-clear>Limpar tudo</button>
+            </div>
+            <div class="product-grid" data-products="all" data-live data-mode="grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section brands" id="marcas">
+      <div class="wrap">
+        <div class="section-head compact">
+          <div>
+            <h2>Marcas que o balcão conhece</h2>
+            <p>Linhas originais para manutenção, performance e rotina de oficina.</p>
+          </div>
+        </div>
+        <div class="brand-strip" data-brands></div>
+      </div>
+    </section>
+
+    <section class="cta-band on-dark" id="contato">
+      <div class="wrap cta-grid">
+        <div>
+          <h2>Ainda em dúvida entre duas opções?</h2>
+          <p>Mande a aplicação, o veículo ou a especificação. A equipe confirma disponibilidade e monta o orçamento com você.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-wa btn-lg" href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> Falar no WhatsApp</a>
+          <a class="btn btn-white btn-lg" href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> (73) 99199-9147</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot on-dark">
+    <div class="wrap foot-grid">
+      <div class="foot-brand">
+        <span class="logo-plate"><img src="/images/cedep-logo-header.png" alt="CEDEP Lubrificantes" width="200" height="52" /></span>
+        <p>Catálogo técnico e comercial de lubrificantes, filtros, aditivos e soluções de manutenção. Atendimento a clientes finais, frotas e oficinas.</p>
+        <a class="btn btn-wa btn-sm" href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> Atendimento WhatsApp</a>
+      </div>
+      <div class="foot-col">
+        <h3>Lubrificantes</h3>
+        <a href="#catalogo" data-filter="category" data-value="oleos-para-motos">Óleos para Motos</a>
+        <a href="#catalogo" data-filter="category" data-value="oleos-para-carros">Óleos para Carros</a>
+        <a href="#catalogo" data-filter="category" data-value="oleos-pesados-e-engrenagens">Pesados e Engrenagens</a>
+        <a href="#catalogo" data-filter="category" data-value="hidraulicos-e-transmissao">Hidráulicos e ATF</a>
+        <a href="#catalogo" data-filter="category" data-value="massas-consistentes-e-graxas">Graxas e Massas</a>
+      </div>
+      <div class="foot-col">
+        <h3>Manutenção</h3>
+        <a href="#catalogo" data-filter="category" data-value="sprays-tecnicos-e-manutencao">Sprays Técnicos</a>
+        <a href="#catalogo" data-filter="category" data-value="aditivos-motor-e-combustivel">Aditivos</a>
+        <a href="#catalogo" data-filter="category" data-value="estetica-automotiva-e-limpeza">Estética e Limpeza</a>
+        <a href="#catalogo" data-filter="category" data-value="pecas-de-substituicao">Filtros e Peças</a>
+        <a href="#catalogo" data-filter="category" data-value="ferramentas-e-equipamentos">Ferramentas</a>
+      </div>
+      <div class="foot-col foot-contact">
+        <h3>Atendimento</h3>
+        <a href="tel:+5573991999147"><span class="ic" data-icon="phone"></span> (73) 99199-9147</a>
+        <a href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> WhatsApp comercial</a>
+        <span><span class="ic" data-icon="map-pin"></span> Atendimento presencial e corporativo (B2B / B2C)</span>
+        <span><span class="ic" data-icon="clock"></span> Segunda a sexta, horário comercial</span>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <p>© 2026 CEDEP Lubrificantes · Desde 1982. Todos os direitos reservados.</p>
+      <p>Variação de design 01 — Mesa de Consulta. Conteúdo e identidade preservados do projeto original.</p>
+    </div>
+  </footer>
+
+  <script src="./assets/icons.js"></script>
+  <script src="./assets/data.js"></script>
+  <script src="./assets/ui.js"></script>
+  <script>
+    (function () {
+      // Category navigation tiles and the sidebar list share the same catalogue data.
+      const D = window.CEDEP_DATA;
+      const cats = D.categories;
+      const grid = document.querySelector('[data-categories]');
+      grid.innerHTML = cats.map((c) => `
+        <a class="cat-tile" href="#catalogo" data-filter="category" data-value="${c.id}">
+          <span class="cat-icon"><span class="ic" data-icon="${c.icon}"></span></span>
+          <span class="cat-body"><b>${c.name}</b><small>${c.specs.slice(0, 2).join(' · ')}</small></span>
+          <span class="ic cat-arrow" data-icon="chevron-right"></span>
+        </a>`).join('');
+      document.querySelector('[data-filter-list="category"]').innerHTML = cats.map((c) => `
+        <button type="button" class="filter-link" data-filter="category" data-value="${c.id}">${c.name}<span class="mono">${c.number}</span></button>`).join('');
+      document.querySelector('[data-brands]').innerHTML = D.brands.map((b) => `<span class="brand-logo"><img src="${b.logo}" alt="${b.name}" loading="lazy" /></span>`).join('');
+
+      // Reload icons injected after data-driven markup.
+      document.querySelectorAll('[data-icon]').forEach((el) => {
+        const name = el.dataset.icon;
+        if (window.CEDEP_ICONS[name] && !el.querySelector('svg')) el.innerHTML = window.icon(name).replace(/^<span[^>]*>|<\/span>$/g, '');
+      });
+
+      // Mobile menu
+      const menuBtn = document.querySelector('.menu-btn');
+      const mobileNav = document.querySelector('.mobile-nav');
+      menuBtn.addEventListener('click', () => {
+        const open = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+        menuBtn.innerHTML = window.icon(open ? 'x' : 'menu');
+      });
+      mobileNav.addEventListener('click', (e) => {
+        if (e.target.closest('a')) { mobileNav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.innerHTML = window.icon('menu'); }
+      });
+    })();
+  </script>
+</body>
+</html>

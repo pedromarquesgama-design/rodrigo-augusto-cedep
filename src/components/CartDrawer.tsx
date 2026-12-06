@@ -6,14 +6,11 @@ import {
   Trash2,
   Plus,
   Minus,
-  MessageCircle,
-  Copy,
-  Check,
   ArrowRight,
   Info,
-  FileText,
   ChevronDown,
   ChevronUp,
+  ChevronRight,
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { ProductVisual } from './ProductVisual';
@@ -42,9 +39,7 @@ export const CartDrawer: React.FC = () => {
     companyOrWorkshop: '',
     additionalNotes: '',
   });
-  const [showMessagePreview, setShowMessagePreview] = useState(false);
   const [showOptionalFields, setShowOptionalFields] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [whatsappOpenedNotice, setWhatsappOpenedNotice] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
 
@@ -66,16 +61,6 @@ export const CartDrawer: React.FC = () => {
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
     // Cart is intentionally NOT cleared so the customer keeps their list if they return
     setWhatsappOpenedNotice(true);
-  };
-
-  const handleCopyMessage = async () => {
-    try {
-      await navigator.clipboard.writeText(generatedMessage);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback
-    }
   };
 
   return (
@@ -105,12 +90,10 @@ export const CartDrawer: React.FC = () => {
         {/* Drawer Header */}
         <div className="px-5 py-4 bg-[#17191D] text-white flex items-center justify-between border-b border-white/10 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#D9252A] flex items-center justify-center shrink-0">
-              <ShoppingCart className="w-5 h-5 text-white" aria-hidden="true" />
-            </div>
+            <ShoppingCart className="w-6 h-6 text-white shrink-0" aria-hidden="true" />
             <div>
               <h2 id="cart-drawer-title" className="text-base font-extrabold tracking-tight">
-                Carrinho de Orçamento
+                Carrinho
               </h2>
               <p className="text-xs text-slate-300">
                 {uniqueProductsCount === 0
@@ -148,10 +131,10 @@ export const CartDrawer: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsCartOpen(false)}
-              className="mt-6 px-6 py-3 rounded-lg bg-[#202C70] hover:bg-[#182157] text-white font-extrabold text-xs uppercase tracking-wider inline-flex items-center gap-2 transition-colors cursor-pointer"
+              className="mt-6 h-12 px-6 rounded-xl btn-add-cart font-black text-xs sm:text-sm tracking-wide inline-flex items-center gap-2 transition-all cursor-pointer active:scale-[0.99]"
             >
               <span>Explorar Catálogo de Produtos</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowRight className="w-4 h-4" strokeWidth={2.4} aria-hidden="true" />
             </button>
           </div>
         ) : (
@@ -435,48 +418,6 @@ export const CartDrawer: React.FC = () => {
                 )}
               </div>
 
-              {/* Dynamic WhatsApp Message Preview Accordion */}
-              <div className="rounded-xl border border-[#E5E7EB] bg-white overflow-hidden">
-                <div className="px-4 py-2.5 flex items-center justify-between bg-[#F4F5F7]/70">
-                  <button
-                    type="button"
-                    onClick={() => setShowMessagePreview(!showMessagePreview)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-[#202C70] hover:underline cursor-pointer"
-                  >
-                    <FileText className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>
-                      {showMessagePreview
-                        ? 'Ocultar mensagem automática'
-                        : 'Ver mensagem que será enviada no WhatsApp'}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={handleCopyMessage}
-                    className="inline-flex items-center gap-1 px-2 py-1 rounded bg-white border border-[#E5E7EB] hover:border-[#202C70] text-[11px] font-bold text-[#17191D] cursor-pointer"
-                  >
-                    {copied ? (
-                      <>
-                        <Check className="w-3 h-3 text-emerald-600" aria-hidden="true" />
-                        <span className="text-emerald-700">Copiado!</span>
-                      </>
-                    ) : (
-                      <>
-                        <Copy className="w-3 h-3" aria-hidden="true" />
-                        <span>Copiar texto</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-
-                {showMessagePreview && (
-                  <pre className="p-3.5 text-[11px] font-mono text-[#17191D] bg-slate-50 whitespace-pre-wrap leading-relaxed border-t border-[#E5E7EB] max-h-48 overflow-y-auto custom-scrollbar">
-                    {generatedMessage}
-                  </pre>
-                )}
-              </div>
-
               {/* Honest Post-Click Notice */}
               {whatsappOpenedNotice && (
                 <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 space-y-1">
@@ -498,22 +439,18 @@ export const CartDrawer: React.FC = () => {
               <button
                 type="button"
                 onClick={handleOpenWhatsApp}
-                className="w-full py-3.5 px-5 rounded-xl bg-[#16A34A] hover:bg-[#15803D] text-white shadow-lg shadow-emerald-600/20 transition-all flex flex-col items-center justify-center cursor-pointer"
+                className="w-full h-14 sm:h-[60px] px-5 rounded-xl btn-add-cart font-black text-base tracking-wide flex items-center justify-between gap-3 transition-all cursor-pointer active:scale-[0.99]"
               >
-                <span className="inline-flex items-center gap-2 text-sm sm:text-base font-extrabold uppercase tracking-wider">
-                  <MessageCircle className="w-5 h-5" aria-hidden="true" />
-                  <span>VERIFICAR DISPONIBILIDADE</span>
-                </span>
-                <span className="text-[11px] font-semibold text-emerald-100 uppercase tracking-wider mt-0.5">
-                  SOLICITAR ORÇAMENTO PELO WHATSAPP
-                </span>
+                <span className="w-6 shrink-0" aria-hidden="true" />
+                <span>Solicitar Orçamento</span>
+                <ChevronRight className="w-6 h-6 shrink-0" strokeWidth={2.4} aria-hidden="true" />
               </button>
 
               <div className="flex items-start gap-2 text-[11px] text-[#737780] leading-snug px-1">
                 <Info className="w-3.5 h-3.5 text-[#202C70] shrink-0 mt-0.5" aria-hidden="true" />
                 <span>
-                  Sem pagamento online: você será direcionado ao WhatsApp com os produtos e
-                  quantidades preenchidos para atendimento personalizado.
+                  Você será direcionado ao WhatsApp com os produtos e quantidades preenchidos para
+                  atendimento personalizado.
                 </span>
               </div>
             </div>

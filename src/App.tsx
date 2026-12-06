@@ -3,6 +3,7 @@ import { MotionConfig } from 'framer-motion';
 import { ShopProvider } from './context/ShopContext';
 import { FilterState } from './types/product';
 import { Header } from './components/Header';
+import { SplashScreen } from './components/SplashScreen';
 import { HeroSection } from './components/HeroSection';
 import { CategorySection } from './components/CategorySection';
 import { CatalogSection } from './components/CatalogSection';
@@ -125,6 +126,7 @@ const StorefrontContent: React.FC = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F4F5F7] text-[#17191D]">
+      <SplashScreen />
       <Header
         searchQuery={filters.searchQuery}
         onSearchChange={handleSearchChange}

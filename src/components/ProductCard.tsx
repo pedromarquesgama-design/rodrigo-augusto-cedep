@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Eye, Check } from 'lucide-react';
+import { ShoppingCart, Eye, Check, ChevronRight } from 'lucide-react';
 import { Product, ProductVariation } from '../types/product';
 import { useShop } from '../context/ShopContext';
 import { ProductVisual } from './ProductVisual';
@@ -181,39 +181,37 @@ export const ProductCard: React.FC<ProductCardProps> = ({
           <button
             type="button"
             onClick={handleAdd}
-            className={`w-full rounded-lg font-extrabold uppercase tracking-wider flex items-center justify-center transition-all cursor-pointer ${
+            className={`w-full rounded-xl font-extrabold uppercase tracking-wide flex items-center justify-between transition-all cursor-pointer ${
               compact
-                ? 'h-8 sm:h-10 px-1.5 sm:px-3 text-[9px] sm:text-xs gap-1 sm:gap-2'
-                : 'h-10 px-3 text-xs gap-2'
-            } ${
-              justAdded
-                ? 'bg-emerald-600 text-white'
-                : 'bg-[#D9252A] hover:bg-[#B81D22] text-white shadow-xs'
-            }`}
+                ? 'h-9 sm:h-11 px-2.5 sm:px-3.5 text-[10px] sm:text-xs gap-1.5 sm:gap-2'
+                : 'h-11 px-3.5 text-xs gap-2'
+            } ${justAdded ? 'bg-emerald-600 text-white shadow-sm' : 'btn-add-cart'}`}
           >
             {justAdded ? (
               <>
-                <Check className={compact ? 'w-3 h-3 sm:w-4 sm:h-4 shrink-0' : 'w-4 h-4'} aria-hidden="true" />
+                <Check className={compact ? 'w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0' : 'w-4 h-4 shrink-0'} aria-hidden="true" />
                 {compact ? (
                   <>
-                    <span className="sm:hidden">Adicionado</span>
-                    <span className="hidden sm:inline">ADICIONADO AO CARRINHO</span>
+                    <span className="sm:hidden truncate">Adicionado</span>
+                    <span className="hidden sm:inline truncate">ADICIONADO AO CARRINHO</span>
                   </>
                 ) : (
-                  <span>ADICIONADO AO CARRINHO</span>
+                  <span className="truncate">ADICIONADO AO CARRINHO</span>
                 )}
+                <span className={compact ? 'w-3.5 sm:w-4 shrink-0' : 'w-4 shrink-0'} aria-hidden="true" />
               </>
             ) : (
               <>
-                <ShoppingCart className={compact ? 'w-3 h-3 sm:w-4 sm:h-4 shrink-0' : 'w-4 h-4'} aria-hidden="true" />
+                <ShoppingCart className={compact ? 'w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0' : 'w-4 h-4 shrink-0'} aria-hidden="true" />
                 {compact ? (
                   <>
-                    <span className="sm:hidden">Adicionar</span>
-                    <span className="hidden sm:inline">ADICIONAR AO CARRINHO</span>
+                    <span className="sm:hidden truncate">Adicionar</span>
+                    <span className="hidden sm:inline truncate">ADICIONAR AO CARRINHO</span>
                   </>
                 ) : (
-                  <span>ADICIONAR AO CARRINHO</span>
+                  <span className="truncate">ADICIONAR AO CARRINHO</span>
                 )}
+                <ChevronRight className={compact ? 'w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0' : 'w-4 h-4 shrink-0'} aria-hidden="true" />
               </>
             )}
           </button>

@@ -1,6 +1,6 @@
 import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, Heart, ShoppingCart, Trash2, ArrowRight } from 'lucide-react';
+import { X, Heart, ShoppingCart, Trash2, ArrowRight, ChevronRight } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
 import { ProductVisual } from './ProductVisual';
 
@@ -115,10 +115,11 @@ export const FavoritesDrawer: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => addToCart(product, product.variations[0], 1)}
-                      className="px-2.5 py-1.5 rounded-md bg-[#D9252A] hover:bg-[#B81D22] text-white text-[11px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                      className="btn-add-cart h-11 px-4 rounded-xl text-xs font-extrabold tracking-wide inline-flex items-center gap-2 cursor-pointer"
                     >
-                      <ShoppingCart className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>Adicionar ({product.variations[0].label})</span>
+                      <ShoppingCart className="w-4 h-4 shrink-0" strokeWidth={2.2} aria-hidden="true" />
+                      <span>Adicionar</span>
+                      <ChevronRight className="w-4 h-4 shrink-0" strokeWidth={2.4} aria-hidden="true" />
                     </button>
 
                     <button

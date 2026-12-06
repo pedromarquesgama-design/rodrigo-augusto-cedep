@@ -139,7 +139,8 @@ export const Header: React.FC<HeaderProps> = ({
     }, 60);
   };
 
-  const handleCategoryClick = (catId: string | null) => {    onSelectCategory(catId);
+  const handleCategoryClick = (catId: string | null) => {
+    onSelectCategory(catId);
     setIsMobileMenuOpen(false);
     setActiveView('catalog');
     setTimeout(() => {
@@ -152,17 +153,15 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${
-        isSolid
-          ? 'bg-white shadow-md border-b border-[#E5E7EB]'
-          : 'bg-gradient-to-b from-black/85 via-black/45 to-transparent border-transparent pointer-events-none'
-      }`}
+      className={`fixed top-0 left-0 right-0 z-40 w-full transition-all duration-300 ${isSolid
+        ? 'bg-white shadow-md border-b border-[#E5E7EB]'
+        : 'bg-gradient-to-b from-black/85 via-black/45 to-transparent border-transparent pointer-events-none'
+        }`}
     >
       {/* Top Corporate Bar */}
       <div
-        className={`bg-[#17191D] text-white text-xs border-b border-white/10 transition-all duration-300 overflow-hidden ${
-          isSolid ? 'hidden md:block max-h-9 opacity-100' : 'max-h-0 opacity-0 py-0 border-transparent'
-        }`}
+        className={`bg-[#17191D] text-white text-xs border-b border-white/10 transition-all duration-300 overflow-hidden ${isSolid ? 'hidden md:block max-h-9 opacity-100' : 'max-h-0 opacity-0 py-0 border-transparent'
+          }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
           <div className="flex items-center flex-nowrap whitespace-nowrap gap-x-2 overflow-hidden">
@@ -192,13 +191,12 @@ export const Header: React.FC<HeaderProps> = ({
 
       {/* Main Header Row */}
       <div
-        className={`transition-colors duration-300 ${
-          isSolid ? 'bg-transparent text-[#17191D]' : 'bg-transparent text-white'
-        }`}
+        className={`transition-colors duration-300 ${isSolid ? 'bg-transparent text-[#17191D]' : 'bg-transparent text-white'
+          }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-3 lg:py-3.5 pointer-events-auto">
           <div className="flex items-center justify-between gap-3 lg:gap-8">
-            {/* Official CEDEP Logo */}
+            {/* Official CEDEP Logo: hidden over the hero (!isSolid), fades in cleanly on the sticky navbar */}
             <a
               href="#inicio"
               onClick={(e) => {
@@ -208,34 +206,24 @@ export const Header: React.FC<HeaderProps> = ({
                 setActiveView('home');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="flex items-center gap-3 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#202C70] rounded-lg"
-              aria-label="Rodrigo Augusto — CEDEP Lubrificantes — Ir para o início"
+              tabIndex={isSolid ? 0 : -1}
+              aria-hidden={!isSolid}
+              className={`flex items-center gap-3 group shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#202C70] rounded-lg transition-opacity duration-300 ${isSolid ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                }`}
+              aria-label="Rodrigo Augusto — CEDEP — Ir para o início"
             >
-              {/* At rest the logo is 62px tall = 86px header; the hero video starts right below it. */}
-              <div className={`flex items-center transition-all duration-300 ${isSolid ? 'h-10 sm:h-12' : 'h-[62px]'}`}>
+              <div className="flex items-center h-10 sm:h-12">
                 <img
                   src="/images/cedep-logo-header.png?v=2"
                   alt="CEDEP Lubrificantes — Desde 1982"
                   className="h-full w-auto object-contain"
                 />
               </div>
-              <div
-                className={`hidden xl:flex flex-col border-l pl-3 transition-colors ${
-                  isSolid ? 'border-[#E5E7EB]' : 'border-white/30'
-                }`}
-              >
-                <span
-                  className={`text-[11px] font-bold uppercase tracking-wider ${
-                    isSolid ? 'text-[#202C70]' : 'text-white'
-                  }`}
-                >
+              <div className="hidden xl:flex flex-col border-l border-[#E5E7EB] pl-3">
+                <span className="text-[11px] font-bold uppercase tracking-wider text-[#202C70]">
                   Rodrigo Augusto
                 </span>
-                <span
-                  className={`text-xs font-semibold ${
-                    isSolid ? 'text-[#737780]' : 'text-slate-300'
-                  }`}
-                >
+                <span className="text-xs font-semibold text-[#737780]">
                   Catálogo Oficial & Cotação
                 </span>
               </div>
@@ -245,16 +233,14 @@ export const Header: React.FC<HeaderProps> = ({
             <div ref={searchContainerRef} className="hidden md:block flex-1 max-w-2xl relative">
               <form onSubmit={handleSearchSubmit} className="relative flex items-center w-full">
                 <div
-                  className={`relative flex items-center w-full rounded-lg border-2 transition-all ${
-                    isSolid
-                      ? 'border-[#E5E7EB] bg-[#F4F5F7] text-[#17191D] focus-within:bg-white focus-within:border-[#202C70] focus-within:ring-4 focus-within:ring-[#202C70]/10'
-                      : 'border-white/25 bg-black/40 text-white focus-within:bg-black/70 focus-within:border-white/50 focus-within:ring-4 focus-within:ring-white/10'
-                  }`}
+                  className={`relative flex items-center w-full rounded-lg border-2 transition-all ${isSolid
+                    ? 'border-[#E5E7EB] bg-[#F4F5F7] text-[#17191D] focus-within:bg-white focus-within:border-[#202C70] focus-within:ring-4 focus-within:ring-[#202C70]/10'
+                    : 'border-white/25 bg-black/40 text-white focus-within:bg-black/70 focus-within:border-white/50 focus-within:ring-4 focus-within:ring-white/10'
+                    }`}
                 >
                   <Search
-                    className={`w-5 h-5 ml-3.5 shrink-0 pointer-events-none ${
-                      isSolid ? 'text-[#737780]' : 'text-white/70'
-                    }`}
+                    className={`w-5 h-5 ml-3.5 shrink-0 pointer-events-none ${isSolid ? 'text-[#737780]' : 'text-white/70'
+                      }`}
                     aria-hidden="true"
                   />
                   <input
@@ -267,11 +253,10 @@ export const Header: React.FC<HeaderProps> = ({
                     }}
                     placeholder="Buscar por produto, marca, viscosidade (ex: Mobil 20W-50, YPF Elaion, WD-40, Militec 1)..."
                     aria-label="Buscar produtos no catálogo CEDEP Lubrificantes"
-                    className={`w-full bg-transparent py-2.5 pl-3 pr-3 text-sm focus:outline-none ${
-                      isSolid
-                        ? 'text-[#17191D] placeholder-[#737780]'
-                        : 'text-white placeholder-white/70'
-                    }`}
+                    className={`w-full bg-transparent py-2.5 pl-3 pr-3 text-sm focus:outline-none ${isSolid
+                      ? 'text-[#17191D] placeholder-[#737780]'
+                      : 'text-white placeholder-white/70'
+                      }`}
                   />
                   {localSearch && (
                     <button
@@ -288,7 +273,7 @@ export const Header: React.FC<HeaderProps> = ({
                   )}
                   <button
                     type="submit"
-                    className="m-1 px-4 py-2 bg-[#202C70] hover:bg-[#182157] text-white text-xs font-bold uppercase tracking-wider rounded-md transition-colors cursor-pointer shrink-0"
+                    className="m-1 px-4 py-2 btn-add-cart text-xs font-black uppercase tracking-wider rounded-lg transition-all cursor-pointer shrink-0 active:scale-[0.98]"
                   >
                     Buscar
                   </button>
@@ -306,94 +291,94 @@ export const Header: React.FC<HeaderProps> = ({
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     className="absolute left-0 right-0 top-full mt-2 bg-white rounded-xl border border-[#E5E7EB] shadow-xl overflow-hidden z-50"
                   >
-                  {localSearch.trim().length < 2 ? (
-                    <div className="p-4">
-                      <p className="text-xs font-bold uppercase tracking-wider text-[#737780] mb-2.5">
-                        Buscas Rápidas Técnicas
-                      </p>
-                      <div className="flex flex-wrap gap-2">
-                        {[
-                          'Mobil 20W-50',
-                          'YPF Elaion',
-                          '5W-30 Sintético',
-                          '15W-40 Diesel',
-                          'Filtro de óleo',
-                          'WD-40',
-                          'Militec 1',
-                          'Kit Revisão',
-                          'Arla 32',
-                          'DOT 4',
-                        ].map((term) => (
-                          <button
-                            key={term}
-                            type="button"
-                            onClick={() => handleQuickSearchTerm(term)}
-                            className="px-3 py-1.5 text-xs font-medium bg-[#F4F5F7] hover:bg-[#EEF1FA] text-[#17191D] hover:text-[#202C70] rounded-md border border-[#E5E7EB] transition-colors cursor-pointer"
-                          >
-                            {term}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  ) : searchSuggestions.length > 0 ? (
-                    <div>
-                      <div className="px-4 py-2 bg-[#F4F5F7] border-b border-[#E5E7EB] flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#737780]">
-                          Produtos Encontrados
-                        </span>
-                        <button
-                          type="button"
-                          onClick={handleSearchSubmit}
-                          className="text-xs font-bold text-[#D9252A] hover:underline flex items-center gap-1 cursor-pointer"
-                        >
-                          <span>Ver todos no catálogo</span>
-                          <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                        </button>
-                      </div>
-                      <ul className="divide-y divide-[#E5E7EB] max-h-80 overflow-y-auto custom-scrollbar">
-                        {searchSuggestions.map((prod) => (
-                          <li key={prod.id}>
+                    {localSearch.trim().length < 2 ? (
+                      <div className="p-4">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#737780] mb-2.5">
+                          Buscas Rápidas Técnicas
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {[
+                            'Mobil 20W-50',
+                            'YPF Elaion',
+                            '5W-30 Sintético',
+                            '15W-40 Diesel',
+                            'Filtro de óleo',
+                            'WD-40',
+                            'Militec 1',
+                            'Kit Revisão',
+                            'Arla 32',
+                            'DOT 4',
+                          ].map((term) => (
                             <button
+                              key={term}
                               type="button"
-                              onClick={() => {
-                                setIsSearchFocused(false);
-                                setSelectedProduct(prod);
-                              }}
-                              className="w-full px-4 py-2.5 text-left hover:bg-[#F4F5F7] flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                              onClick={() => handleQuickSearchTerm(term)}
+                              className="px-3 py-1.5 text-xs font-medium bg-[#F4F5F7] hover:bg-[#EEF1FA] text-[#17191D] hover:text-[#202C70] rounded-md border border-[#E5E7EB] transition-colors cursor-pointer"
                             >
-                              <div className="min-w-0">
-                                <div className="flex items-center gap-2">
-                                  <span className="text-[11px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#EEF1FA] text-[#202C70]">
-                                    {prod.brand}
-                                  </span>
-                                  <span className="text-sm font-bold text-[#17191D] truncate">
-                                    {prod.name}
-                                  </span>
-                                </div>
-                                <p className="text-xs text-[#737780] truncate mt-0.5">
-                                  {prod.categoryName} · {prod.variations.length} opç{prod.variations.length === 1 ? 'ão' : 'ões'}
-                                </p>
-                              </div>
-                              {prod.viscosities.length > 0 && (
-                                <span className="shrink-0 font-mono text-xs font-bold px-2 py-1 rounded bg-slate-100 text-[#17191D] border border-slate-200">
-                                  {prod.viscosities.slice(0, 2).join(' / ')}
-                                </span>
-                              )}
+                              {term}
                             </button>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : (
-                    <div className="p-5 text-center">
-                      <p className="text-sm font-semibold text-[#17191D]">
-                        Nenhum produto direto para "{localSearch}"
-                      </p>
-                      <p className="text-xs text-[#737780] mt-1">
-                        Pressione Enter para buscar no catálogo ou consulte nossa equipe no WhatsApp.
-                      </p>
-                    </div>
-                  )}
+                          ))}
+                        </div>
+                      </div>
+                    ) : searchSuggestions.length > 0 ? (
+                      <div>
+                        <div className="px-4 py-2 bg-[#F4F5F7] border-b border-[#E5E7EB] flex items-center justify-between">
+                          <span className="text-xs font-bold uppercase tracking-wider text-[#737780]">
+                            Produtos Encontrados
+                          </span>
+                          <button
+                            type="button"
+                            onClick={handleSearchSubmit}
+                            className="text-xs font-bold text-[#D9252A] hover:underline flex items-center gap-1 cursor-pointer"
+                          >
+                            <span>Ver todos no catálogo</span>
+                            <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                        <ul className="divide-y divide-[#E5E7EB] max-h-80 overflow-y-auto custom-scrollbar">
+                          {searchSuggestions.map((prod) => (
+                            <li key={prod.id}>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setIsSearchFocused(false);
+                                  setSelectedProduct(prod);
+                                }}
+                                className="w-full px-4 py-2.5 text-left hover:bg-[#F4F5F7] flex items-center justify-between gap-3 transition-colors cursor-pointer"
+                              >
+                                <div className="min-w-0">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-[11px] font-bold uppercase px-1.5 py-0.5 rounded bg-[#EEF1FA] text-[#202C70]">
+                                      {prod.brand}
+                                    </span>
+                                    <span className="text-sm font-bold text-[#17191D] truncate">
+                                      {prod.name}
+                                    </span>
+                                  </div>
+                                  <p className="text-xs text-[#737780] truncate mt-0.5">
+                                    {prod.categoryName} · {prod.variations.length} opç{prod.variations.length === 1 ? 'ão' : 'ões'}
+                                  </p>
+                                </div>
+                                {prod.viscosities.length > 0 && (
+                                  <span className="shrink-0 font-mono text-xs font-bold px-2 py-1 rounded bg-slate-100 text-[#17191D] border border-slate-200">
+                                    {prod.viscosities.slice(0, 2).join(' / ')}
+                                  </span>
+                                )}
+                              </button>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : (
+                      <div className="p-5 text-center">
+                        <p className="text-sm font-semibold text-[#17191D]">
+                          Nenhum produto direto para "{localSearch}"
+                        </p>
+                        <p className="text-xs text-[#737780] mt-1">
+                          Pressione Enter para buscar no catálogo ou consulte nossa equipe no WhatsApp.
+                        </p>
+                      </div>
+                    )}
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -406,11 +391,10 @@ export const Header: React.FC<HeaderProps> = ({
                 type="button"
                 onClick={() => onNavigateSection('categorias-grid')}
                 aria-label="Compre por categoria"
-                className={`inline-flex items-center justify-center gap-2 shrink-0 w-10 h-10 lg:w-auto lg:h-11 px-0 lg:px-3.5 rounded-[10px] lg:rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  isSolid
-                    ? 'text-[#17191D] hover:bg-black/5'
-                    : 'text-white hover:bg-white/10'
-                }`}
+                className={`inline-flex items-center justify-center gap-2 shrink-0 w-10 h-10 lg:w-auto lg:h-11 px-0 lg:px-3.5 rounded-[10px] lg:rounded-lg text-xs font-bold transition-all cursor-pointer ${isSolid
+                  ? 'text-[#17191D] hover:bg-black/5'
+                  : 'text-white hover:bg-white/10'
+                  }`}
               >
                 <Menu className="w-[18px] h-[18px] lg:w-4 lg:h-4 shrink-0" aria-hidden="true" />
                 <span className="hidden lg:inline">Compre por Categoria</span>
@@ -421,11 +405,10 @@ export const Header: React.FC<HeaderProps> = ({
                 href={buildGeneralInquiryWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`hidden lg:inline-flex items-center gap-2 px-3.5 h-11 rounded-lg text-xs font-bold transition-all cursor-pointer ${
-                  isSolid
-                    ? 'text-[#17191D] hover:bg-black/5'
-                    : 'text-white hover:bg-white/10'
-                }`}
+                className={`hidden lg:inline-flex items-center gap-2 px-3.5 h-11 rounded-lg text-xs font-bold transition-all cursor-pointer ${isSolid
+                  ? 'text-[#17191D] hover:bg-black/5'
+                  : 'text-white hover:bg-white/10'
+                  }`}
               >
                 <MessageCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
                 <div className="flex flex-col text-left leading-tight">
@@ -440,20 +423,18 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className={`hidden lg:inline-flex items-center gap-2.5 px-3.5 sm:px-4 h-11 rounded-lg font-bold text-xs sm:text-sm transition-all cursor-pointer ${
-                  isSolid
-                    ? 'text-[#17191D] hover:bg-black/5'
-                    : 'text-white hover:bg-white/10'
-                }`}
+                className={`hidden lg:inline-flex items-center gap-2.5 px-3.5 sm:px-4 h-11 rounded-lg font-bold text-xs sm:text-sm transition-all cursor-pointer ${isSolid
+                  ? 'text-[#17191D] hover:bg-black/5'
+                  : 'text-white hover:bg-white/10'
+                  }`}
                 aria-label={`Abrir carrinho de orçamento com ${totalUnits} unidades`}
               >
                 <div className="relative">
                   <ShoppingCart className="w-5 h-5" aria-hidden="true" />
                   <span
                     aria-live="polite"
-                    className={`absolute -top-2 -right-2.5 min-w-[20px] h-5 px-1 rounded-full text-[11px] font-extrabold flex items-center justify-center ${
-                      isSolid ? 'bg-[#17191D] text-white' : 'bg-white text-[#17191D]'
-                    }`}
+                    className={`absolute -top-2 -right-2.5 min-w-[20px] h-5 px-1 rounded-full text-[11px] font-extrabold flex items-center justify-center ${isSolid ? 'bg-[#17191D] text-white' : 'bg-white text-[#17191D]'
+                      }`}
                   >
                     {totalUnits}
                   </span>
@@ -477,11 +458,10 @@ export const Header: React.FC<HeaderProps> = ({
                   setIsSearchModalOpen(true);
                   setTimeout(() => searchInputRef.current?.focus(), 100);
                 }}
-                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[10px] transition-all cursor-pointer shrink-0 ${
-                  isSolid
-                    ? 'text-[#17191D] hover:bg-black/5'
-                    : 'text-white hover:bg-white/10'
-                }`}
+                className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-[10px] transition-all cursor-pointer shrink-0 ${isSolid
+                  ? 'text-[#17191D] hover:bg-black/5'
+                  : 'text-white hover:bg-white/10'
+                  }`}
                 aria-label="Abrir busca de produtos"
               >
                 <Search className="w-[18px] h-[18px]" aria-hidden="true" />
@@ -491,20 +471,18 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={() => setIsCartOpen(true)}
-                className={`lg:hidden relative inline-flex items-center justify-center w-10 h-10 rounded-[10px] transition-all cursor-pointer shrink-0 ${
-                  isSolid
-                    ? 'text-[#17191D] hover:bg-black/5'
-                    : 'text-white hover:bg-white/10'
-                }`}
+                className={`lg:hidden relative inline-flex items-center justify-center w-10 h-10 rounded-[10px] transition-all cursor-pointer shrink-0 ${isSolid
+                  ? 'text-[#17191D] hover:bg-black/5'
+                  : 'text-white hover:bg-white/10'
+                  }`}
                 aria-label={`Abrir carrinho com ${totalUnits} unidades`}
               >
                 <ShoppingCart className="w-[18px] h-[18px]" aria-hidden="true" />
                 {totalUnits > 0 && (
                   <span
                     aria-live="polite"
-                    className={`absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold flex items-center justify-center ${
-                      isSolid ? 'bg-[#17191D] text-white' : 'bg-white text-[#17191D]'
-                    }`}
+                    className={`absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-extrabold flex items-center justify-center ${isSolid ? 'bg-[#17191D] text-white' : 'bg-white text-[#17191D]'
+                      }`}
                   >
                     {totalUnits}
                   </span>
@@ -537,108 +515,108 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={(e) => e.stopPropagation()}
               className="bg-white w-full max-h-[calc(100vh-64px)] overflow-y-auto border-b border-[#E5E7EB] shadow-2xl p-4 space-y-4"
             >
-            <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
+              <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#202C70]">
+                    Menu de Navegação
+                  </p>
+                  <p className="text-xs text-[#737780]">{BUSINESS_CONFIG.commercialName}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="p-2 rounded-lg text-[#737780] hover:text-[#17191D]"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onSelectCategory(null);
+                    setActiveView('home');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }}
+                  className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
+                >
+                  Início
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleCategoryClick(null)}
+                  className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
+                >
+                  Catálogo Completo
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onNavigateSection('principais-marcas');
+                  }}
+                  className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
+                >
+                  Principais Marcas
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onNavigateSection('categorias-grid');
+                  }}
+                  className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
+                >
+                  Departamentos
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    onNavigateSection('rodape-contato');
+                  }}
+                  className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
+                >
+                  Contato & Endereço
+                </button>
+              </div>
+
               <div>
-                <p className="text-xs font-bold uppercase tracking-wider text-[#202C70]">
-                  Menu de Navegação
+                <p className="text-xs font-bold uppercase tracking-wider text-[#737780] mb-2">
+                  Departamentos ({CATEGORIES.length} Categorias)
                 </p>
-                <p className="text-xs text-[#737780]">{BUSINESS_CONFIG.commercialName}</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                  {CATEGORIES.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => handleCategoryClick(cat.id)}
+                      className="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-[#F4F5F7] text-left border border-[#E5E7EB]/60"
+                    >
+                      <div className="w-7 h-7 rounded bg-[#EEF1FA] text-[#202C70] flex items-center justify-center shrink-0">
+                        <CategoryIcon iconName={cat.iconName} className="w-4 h-4" />
+                      </div>
+                      <span className="text-xs font-semibold text-[#17191D]">
+                        {cat.number}. {cat.name}
+                      </span>
+                    </button>
+                  ))}
+                </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="p-2 rounded-lg text-[#737780] hover:text-[#17191D]"
-              >
-                <X className="w-5 h-5" aria-hidden="true" />
-              </button>
-            </div>
 
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  onSelectCategory(null);
-                  setActiveView('home');
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                }}
-                className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
-              >
-                Início
-              </button>
-              <button
-                type="button"
-                onClick={() => handleCategoryClick(null)}
-                className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
-              >
-                Catálogo Completo
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  onNavigateSection('principais-marcas');
-                }}
-                className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
-              >
-                Principais Marcas
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  onNavigateSection('categorias-grid');
-                }}
-                className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
-              >
-                Departamentos
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setIsMobileMenuOpen(false);
-                  onNavigateSection('rodape-contato');
-                }}
-                className="p-3 rounded-lg bg-[#F4F5F7] text-left font-bold text-xs text-[#17191D]"
-              >
-                Contato & Endereço
-              </button>
-            </div>
-
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#737780] mb-2">
-                Departamentos ({CATEGORIES.length} Categorias)
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                {CATEGORIES.map((cat) => (
-                  <button
-                    key={cat.id}
-                    type="button"
-                    onClick={() => handleCategoryClick(cat.id)}
-                    className="flex items-center gap-2.5 p-2.5 rounded-lg hover:bg-[#F4F5F7] text-left border border-[#E5E7EB]/60"
-                  >
-                    <div className="w-7 h-7 rounded bg-[#EEF1FA] text-[#202C70] flex items-center justify-center shrink-0">
-                      <CategoryIcon iconName={cat.iconName} className="w-4 h-4" />
-                    </div>
-                    <span className="text-xs font-semibold text-[#17191D]">
-                      {cat.number}. {cat.name}
-                    </span>
-                  </button>
-                ))}
+              <div className="pt-2 border-t border-[#E5E7EB] flex flex-col gap-2">
+                <a
+                  href={buildGeneralInquiryWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3 px-4 rounded-lg bg-[#16A34A] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+                >
+                  <PhoneCall className="w-4 h-4" aria-hidden="true" />
+                  <span>Falar com Equipe no WhatsApp</span>
+                </a>
               </div>
-            </div>
-
-            <div className="pt-2 border-t border-[#E5E7EB] flex flex-col gap-2">
-              <a
-                href={buildGeneralInquiryWhatsAppUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-lg bg-[#16A34A] text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
-              >
-                <PhoneCall className="w-4 h-4" aria-hidden="true" />
-                <span>Falar com Equipe no WhatsApp</span>
-              </a>
-            </div>
             </motion.div>
           </motion.div>
         )}
@@ -663,147 +641,147 @@ export const Header: React.FC<HeaderProps> = ({
               transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
               className="bg-white p-4 shadow-2xl border-b border-[#E5E7EB]"
             >
-            {/* Search Input Form */}
-            <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
-              <div className="relative flex-1">
-                <Search className="w-4 h-4 text-[#737780] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                <input
-                  ref={searchInputRef}
-                  type="search"
-                  value={localSearch}
-                  onChange={(e) => {
-                    setLocalSearch(e.target.value);
-                    onSearchChange(e.target.value);
-                  }}
-                  placeholder="Buscar produto, marca, viscosidade..."
-                  className="w-full h-11 pl-9 pr-9 rounded-lg border-2 border-[#202C70] bg-[#F4F5F7] text-sm text-[#17191D] focus:bg-white focus:outline-none placeholder:text-[#737780]"
-                />
-                {localSearch && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLocalSearch('');
-                      onSearchChange('');
+              {/* Search Input Form */}
+              <form onSubmit={handleSearchSubmit} className="flex items-center gap-2">
+                <div className="relative flex-1">
+                  <Search className="w-4 h-4 text-[#737780] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    ref={searchInputRef}
+                    type="search"
+                    value={localSearch}
+                    onChange={(e) => {
+                      setLocalSearch(e.target.value);
+                      onSearchChange(e.target.value);
                     }}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#737780] hover:text-[#17191D] cursor-pointer"
-                    aria-label="Limpar busca"
-                  >
-                    <X className="w-4 h-4" />
-                  </button>
-                )}
-              </div>
-
-              <button
-                type="submit"
-                className="px-4 h-11 rounded-lg bg-[#202C70] hover:bg-[#182157] text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shrink-0"
-              >
-                Buscar
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsSearchModalOpen(false)}
-                className="p-2 text-[#737780] hover:text-[#17191D] cursor-pointer"
-                aria-label="Fechar busca"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </form>
-
-            {/* Quick Search Suggestions when empty or short */}
-            {localSearch.trim().length < 2 && (
-              <div className="mt-3.5 pt-3 border-t border-[#E5E7EB]">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-[#737780] mb-2">
-                  Buscas Rápidas Populares
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {[
-                    'Mobil 20W-50',
-                    'YPF Elaion',
-                    '5W-30 Sintético',
-                    '15W-40 Diesel',
-                    'Filtro de óleo',
-                    'WD-40',
-                    'Militec 1',
-                    'Aditivo Radiador',
-                    'DOT 4',
-                  ].map((term) => (
+                    placeholder="Buscar produto, marca, viscosidade..."
+                    className="w-full h-11 pl-9 pr-9 rounded-lg border-2 border-[#202C70] bg-[#F4F5F7] text-sm text-[#17191D] focus:bg-white focus:outline-none placeholder:text-[#737780]"
+                  />
+                  {localSearch && (
                     <button
-                      key={term}
                       type="button"
-                      onClick={() => handleQuickSearchTerm(term)}
-                      className="px-2.5 py-1.5 text-xs font-semibold bg-[#F4F5F7] hover:bg-[#EEF1FA] text-[#17191D] hover:text-[#202C70] rounded-md border border-[#E5E7EB] transition-colors cursor-pointer"
+                      onClick={() => {
+                        setLocalSearch('');
+                        onSearchChange('');
+                      }}
+                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#737780] hover:text-[#17191D] cursor-pointer"
+                      aria-label="Limpar busca"
                     >
-                      {term}
+                      <X className="w-4 h-4" />
                     </button>
-                  ))}
+                  )}
                 </div>
-              </div>
-            )}
 
-            {/* Live Autocomplete Suggestions */}
-            {localSearch.trim().length >= 2 && searchSuggestions.length > 0 && (
-              <div className="mt-3">
-                <div className="flex items-center justify-between pb-2 mb-1 border-b border-[#E5E7EB]">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-[#737780]">
-                    Produtos Encontrados ({searchSuggestions.length})
-                  </span>
+                <button
+                  type="submit"
+                  className="px-4 h-11 rounded-xl btn-add-cart text-xs font-black uppercase tracking-wider transition-all cursor-pointer shrink-0 active:scale-[0.98]"
+                >
+                  Buscar
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsSearchModalOpen(false)}
+                  className="p-2 text-[#737780] hover:text-[#17191D] cursor-pointer"
+                  aria-label="Fechar busca"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </form>
+
+              {/* Quick Search Suggestions when empty or short */}
+              {localSearch.trim().length < 2 && (
+                <div className="mt-3.5 pt-3 border-t border-[#E5E7EB]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#737780] mb-2">
+                    Buscas Rápidas Populares
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {[
+                      'Mobil 20W-50',
+                      'YPF Elaion',
+                      '5W-30 Sintético',
+                      '15W-40 Diesel',
+                      'Filtro de óleo',
+                      'WD-40',
+                      'Militec 1',
+                      'Aditivo Radiador',
+                      'DOT 4',
+                    ].map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => handleQuickSearchTerm(term)}
+                        className="px-2.5 py-1.5 text-xs font-semibold bg-[#F4F5F7] hover:bg-[#EEF1FA] text-[#17191D] hover:text-[#202C70] rounded-md border border-[#E5E7EB] transition-colors cursor-pointer"
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Live Autocomplete Suggestions */}
+              {localSearch.trim().length >= 2 && searchSuggestions.length > 0 && (
+                <div className="mt-3">
+                  <div className="flex items-center justify-between pb-2 mb-1 border-b border-[#E5E7EB]">
+                    <span className="text-[11px] font-bold uppercase tracking-wider text-[#737780]">
+                      Produtos Encontrados ({searchSuggestions.length})
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleSearchSubmit}
+                      className="text-xs font-bold text-[#D9252A] hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <span>Ver no catálogo</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  </div>
+                  <ul className="divide-y divide-[#E5E7EB] max-h-72 overflow-y-auto">
+                    {searchSuggestions.map((prod) => (
+                      <li key={prod.id}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsSearchModalOpen(false);
+                            setSelectedProduct(prod);
+                          }}
+                          className="w-full py-2.5 text-left flex items-center justify-between gap-2 text-xs hover:bg-[#F4F5F7] px-2 rounded-md transition-colors cursor-pointer"
+                        >
+                          <div className="truncate pr-2">
+                            <span className="font-extrabold text-[#202C70] uppercase text-[11px]">
+                              {prod.brand}
+                            </span>{' '}
+                            <span className="text-[#17191D] font-bold">{prod.name}</span>
+                          </div>
+                          {prod.viscosities.length > 0 && (
+                            <span className="text-[10px] text-[#737780] shrink-0 font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">
+                              {prod.viscosities[0]}
+                            </span>
+                          )}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* No matches notice */}
+              {localSearch.trim().length >= 2 && searchSuggestions.length === 0 && (
+                <div className="mt-3 pt-3 border-t border-[#E5E7EB] text-center py-3">
+                  <p className="text-xs font-bold text-[#17191D]">
+                    Nenhum produto direto para "{localSearch}"
+                  </p>
+                  <p className="text-[11px] text-[#737780] mt-1 mb-2.5">
+                    Pressione Buscar para tentar no catálogo completo.
+                  </p>
                   <button
                     type="button"
                     onClick={handleSearchSubmit}
-                    className="text-xs font-bold text-[#D9252A] hover:underline flex items-center gap-1 cursor-pointer"
+                    className="px-4 py-2.5 rounded-xl btn-add-cart text-xs font-black uppercase tracking-wider cursor-pointer active:scale-[0.98]"
                   >
-                    <span>Ver no catálogo</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    Buscar no Catálogo
                   </button>
                 </div>
-                <ul className="divide-y divide-[#E5E7EB] max-h-72 overflow-y-auto">
-                  {searchSuggestions.map((prod) => (
-                    <li key={prod.id}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIsSearchModalOpen(false);
-                          setSelectedProduct(prod);
-                        }}
-                        className="w-full py-2.5 text-left flex items-center justify-between gap-2 text-xs hover:bg-[#F4F5F7] px-2 rounded-md transition-colors cursor-pointer"
-                      >
-                        <div className="truncate pr-2">
-                          <span className="font-extrabold text-[#202C70] uppercase text-[11px]">
-                            {prod.brand}
-                          </span>{' '}
-                          <span className="text-[#17191D] font-bold">{prod.name}</span>
-                        </div>
-                        {prod.viscosities.length > 0 && (
-                          <span className="text-[10px] text-[#737780] shrink-0 font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200">
-                            {prod.viscosities[0]}
-                          </span>
-                        )}
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
-
-            {/* No matches notice */}
-            {localSearch.trim().length >= 2 && searchSuggestions.length === 0 && (
-              <div className="mt-3 pt-3 border-t border-[#E5E7EB] text-center py-3">
-                <p className="text-xs font-bold text-[#17191D]">
-                  Nenhum produto direto para "{localSearch}"
-                </p>
-                <p className="text-[11px] text-[#737780] mt-1 mb-2.5">
-                  Pressione Buscar para tentar no catálogo completo.
-                </p>
-                <button
-                  type="button"
-                  onClick={handleSearchSubmit}
-                  className="px-4 py-2 rounded-lg bg-[#202C70] text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
-                >
-                  Buscar no Catálogo
-                </button>
-              </div>
-            )}
+              )}
             </motion.div>
             {/* Backdrop tap to close */}
             <div

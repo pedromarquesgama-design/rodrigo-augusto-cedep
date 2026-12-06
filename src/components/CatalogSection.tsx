@@ -39,7 +39,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   setFilters,
   onResetFilters,
 }) => {
-  const { products, setSelectedProduct, addToCart } = useShop();
+  const { products, isLoadingProducts, setSelectedProduct, addToCart } = useShop();
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
   const [addedId, setAddedId] = useState<string | null>(null);
@@ -209,10 +209,17 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 }`}
             >
               <span>Todas as Categorias</span>
-              <span className="font-mono text-[11px] opacity-80">{products.length}</span>
+              {isLoadingProducts ? (
+                <span
+                  className={`skeleton inline-block h-3 w-7 rounded shrink-0 ${filters.categoryId === null ? 'opacity-30' : ''}`}
+                  aria-hidden="true"
+                />
+              ) : (
+                <span className="font-mono text-[11px] opacity-80">{products.length}</span>
+              )}
             </button>
 
-            {CATEGORIES.map((cat) => {
+            {CATEGORIES.map((cat, idx) => {
               const isSelected = filters.categoryId === cat.id;
               const count = products.filter((p) => p.categoryId === cat.id).length;
               return (
@@ -235,7 +242,15 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                       {cat.number}. {cat.name}
                     </span>
                   </span>
-                  <span className="font-mono text-[11px] opacity-75 shrink-0">{count}</span>
+                  {isLoadingProducts ? (
+                    <span
+                      className={`skeleton inline-block h-3 w-6 rounded shrink-0 ${isSelected ? 'opacity-30' : ''}`}
+                      style={{ '--skeleton-delay': `${idx * 40}ms` } as React.CSSProperties}
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <span className="font-mono text-[11px] opacity-75 shrink-0">{count}</span>
+                  )}
                 </button>
               );
             })}
@@ -243,6 +258,40 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         )}
       </div>
 
+      {isLoadingProducts ? (
+        <div className="space-y-5" aria-hidden="true">
+          <div className="border-b border-[#E5E7EB] pb-4">
+            <span className="skeleton block h-3 w-36 rounded mb-3" />
+            <div className="flex flex-wrap gap-1.5">
+              {[56, 68, 52, 64, 60, 54, 70, 58].map((w, i) => (
+                <span
+                  key={i}
+                  className="skeleton block h-7 rounded-md"
+                  style={{ width: `${w}px`, '--skeleton-delay': `${i * 50}ms` } as React.CSSProperties}
+                />
+              ))}
+            </div>
+          </div>
+          <div>
+            <span className="skeleton block h-3 w-24 rounded mb-3" />
+            <div className="space-y-2">
+              {Array.from({ length: 5 }).map((_, i) => (
+                <div key={i} className="flex items-center justify-between gap-2 px-1">
+                  <span
+                    className="skeleton block h-3.5 w-32 rounded"
+                    style={{ '--skeleton-delay': `${i * 50}ms` } as React.CSSProperties}
+                  />
+                  <span
+                    className="skeleton block h-3 w-6 rounded"
+                    style={{ '--skeleton-delay': `${i * 50}ms` } as React.CSSProperties}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
       {/* 2. Viscosities Filter (Only shown if relevant to the selected category!) */}
       {facets.viscosities.length > 0 && (
         <div className="border-b border-[#E5E7EB] pb-4">
@@ -269,7 +318,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                     type="button"
                     onClick={() => toggleArrayFilter('viscosities', value)}
                     className={`px-2.5 py-1 rounded-md font-mono text-xs font-bold border transition-all cursor-pointer ${active
-                      ? 'bg-[#D9252A] text-white border-[#D9252A]'
+                      ? 'btn-add-cart border-[#f57c00]/60'
                       : 'bg-[#F4F5F7] hover:bg-[#EEF1FA] text-[#17191D] border-[#E5E7EB]'
                       }`}
                   >
@@ -503,6 +552,8 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           )}
         </div>
       )}
+        </>
+      )}
     </div>
   );
 
@@ -512,10 +563,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         {/* Technical Index Header */}
         <div className="mb-5 flex flex-col gap-3 border-b-2 border-[#17191D] pb-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#D9252A]">
-              CEDEP · Catálogo técnico · desde 1982
-            </p>
-            <h2 className="mt-1.5 text-xl font-extrabold tracking-[-0.02em] text-[#17191D] sm:text-2xl">
+            <h2 className="text-xl font-extrabold tracking-[-0.02em] text-[#17191D] sm:text-2xl">
               Tabela completa de produtos
             </h2>
             <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#5A5D66]">
@@ -523,9 +571,16 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               confirmação de disponibilidade e valores pelo WhatsApp.
             </p>
           </div>
-          <p className="font-mono text-[11px] tabular-nums text-[#5A5D66]">
-            <strong className="text-[#17191D]">{matchingProducts.length}</strong> itens · pág. {currentPage}/{totalPages}
-          </p>
+          {isLoadingProducts ? (
+            <div className="flex items-center gap-2" role="status">
+              <span className="skeleton block h-3.5 w-32 rounded" aria-hidden="true" />
+              <span className="sr-only">Carregando catálogo de produtos...</span>
+            </div>
+          ) : (
+            <p className="font-mono text-[11px] tabular-nums text-[#5A5D66]">
+              <strong className="text-[#17191D]">{matchingProducts.length}</strong> itens · pág. {currentPage}/{totalPages}
+            </p>
+          )}
         </div>
 
         {/* Search, Filter, Sort & View Mode Toolbar */}
@@ -772,11 +827,112 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
           </aside>
 
           {/* Product Table / Grid Area (9 cols) */}
-          <div className="min-w-0 lg:col-span-9">
-            {matchingProducts.length > 0 ? (
+          <div className="min-w-0 lg:col-span-9" aria-busy={isLoadingProducts}>
+            {isLoadingProducts ? (
+              viewMode === 'grid' ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4" role="status" aria-label="Carregando produtos">
+                  <span className="sr-only">Carregando catálogo de produtos...</span>
+                  {Array.from({ length: 8 }).map((_, idx) => {
+                    const delay = { '--skeleton-delay': `${idx * 80}ms` } as React.CSSProperties;
+                    return (
+                      <div
+                        key={idx}
+                        aria-hidden="true"
+                        className="bg-white rounded-xl border border-[#E5E7EB] shadow-card flex flex-col overflow-hidden"
+                      >
+                        <div className="relative h-32 sm:h-48 border-b border-[#E5E7EB]/80 bg-[#F8F9FB] p-2 sm:p-3">
+                          <div className="skeleton h-full w-full rounded-lg" style={delay} />
+                        </div>
+                        <div className="p-2 sm:p-4 flex-1 flex flex-col justify-between gap-2.5 sm:gap-3">
+                          <div className="space-y-2">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="skeleton h-2.5 w-2/3 rounded" style={delay} />
+                              <span className="skeleton h-2.5 w-8 rounded" style={delay} />
+                            </div>
+                            <span className="skeleton block h-3.5 sm:h-4 w-full rounded" style={delay} />
+                            <span className="skeleton block h-3.5 sm:h-4 w-4/5 rounded" style={delay} />
+                            <span className="skeleton hidden sm:block h-3 w-11/12 rounded" style={delay} />
+                          </div>
+                          <div className="pt-2 sm:pt-2.5 border-t border-[#E5E7EB]">
+                            <span className="skeleton block h-9 sm:h-11 w-full rounded-xl" style={delay} />
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              ) : (
+                <div role="status" aria-label="Carregando produtos">
+                  <span className="sr-only">Carregando catálogo de produtos...</span>
+                  {/* Desktop Table Skeleton */}
+                  <div className="hidden overflow-hidden rounded-md border border-[#D7DAE0] bg-white md:block" aria-hidden="true">
+                    <div className="overflow-x-auto">
+                      <table className="w-full min-w-[820px] border-collapse text-left">
+                        <thead>
+                          <tr className="border-b border-[#D7DAE0] bg-[#F8F9FB] font-mono text-[10px] uppercase tracking-[0.08em] text-[#737780]">
+                            <th className="px-3 py-2.5 font-bold">Código</th>
+                            <th className="px-3 py-2.5 font-bold">Produto</th>
+                            <th className="px-3 py-2.5 font-bold">Família</th>
+                            <th className="px-3 py-2.5 font-bold">SAE</th>
+                            <th className="px-3 py-2.5 font-bold">Embalagem</th>
+                            <th className="px-3 py-2.5 font-bold">Aplicação</th>
+                            <th className="px-3 py-2.5 text-right font-bold">Ações</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#EDEEF1]">
+                          {Array.from({ length: 8 }).map((_, idx) => {
+                            const delay = { '--skeleton-delay': `${idx * 60}ms` } as React.CSSProperties;
+                            return (
+                              <tr key={idx}>
+                                <td className="px-3 py-3"><span className="skeleton block h-3 w-10 rounded" style={delay} /></td>
+                                <td className="px-3 py-3 space-y-1.5">
+                                  <span className="skeleton block h-3.5 w-56 rounded" style={delay} />
+                                  <span className="skeleton block h-2.5 w-20 rounded" style={delay} />
+                                </td>
+                                <td className="px-3 py-3"><span className="skeleton block h-3 w-28 rounded" style={delay} /></td>
+                                <td className="px-3 py-3"><span className="skeleton block h-5 w-14 rounded-sm" style={delay} /></td>
+                                <td className="px-3 py-3"><span className="skeleton block h-3 w-12 rounded" style={delay} /></td>
+                                <td className="px-3 py-3"><span className="skeleton block h-3 w-24 rounded" style={delay} /></td>
+                                <td className="px-3 py-3">
+                                  <div className="flex items-center justify-end gap-1">
+                                    <span className="skeleton h-8 w-8 rounded" style={delay} />
+                                    <span className="skeleton h-8 w-16 rounded-lg" style={delay} />
+                                  </div>
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                  {/* Mobile List Skeleton */}
+                  <ul className="divide-y divide-[#E5E7EB] overflow-hidden rounded-md border border-[#D7DAE0] bg-white md:hidden" aria-hidden="true">
+                    {Array.from({ length: 6 }).map((_, idx) => {
+                      const delay = { '--skeleton-delay': `${idx * 65}ms` } as React.CSSProperties;
+                      return (
+                        <li key={idx} className="p-3 space-y-2">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex-1 space-y-1.5">
+                              <span className="skeleton block h-2.5 w-24 rounded" style={delay} />
+                              <span className="skeleton block h-3.5 w-4/5 rounded" style={delay} />
+                            </div>
+                            <span className="skeleton h-8 w-8 shrink-0 rounded-lg" style={delay} />
+                          </div>
+                          <div className="flex gap-1.5">
+                            <span className="skeleton h-4 w-12 rounded-sm" style={delay} />
+                            <span className="skeleton h-4 w-10 rounded-sm" style={delay} />
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )
+            ) : matchingProducts.length > 0 ? (
               <>
                 {viewMode === 'grid' ? (
-                  <div className="grid grid-cols-2 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
                     {paginatedProducts.map((product) => (
                       <ProductCard
                         key={product.id}
@@ -856,9 +1012,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                                       type="button"
                                       onClick={() => quickAdd(p)}
                                       aria-label={`Adicionar ${p.name} ao orçamento`}
-                                      className={`inline-flex h-8 items-center gap-1 rounded px-2 text-[10px] font-extrabold uppercase tracking-wider text-white transition-colors cursor-pointer ${addedId === p.id
-                                        ? 'bg-emerald-600'
-                                        : 'bg-[#D9252A] hover:bg-[#B81D22]'
+                                      className={`inline-flex h-8 items-center gap-1 rounded-lg px-2.5 text-[10px] font-extrabold uppercase tracking-wider transition-colors cursor-pointer ${addedId === p.id
+                                        ? 'bg-emerald-600 text-white'
+                                        : 'btn-add-cart'
                                         }`}
                                     >
                                       {addedId === p.id ? (
@@ -901,9 +1057,9 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                               type="button"
                               onClick={() => quickAdd(p)}
                               aria-label={`Adicionar ${p.name} ao orçamento`}
-                              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded text-white transition-colors cursor-pointer ${addedId === p.id
-                                ? 'bg-emerald-600'
-                                : 'bg-[#D9252A] hover:bg-[#B81D22]'
+                              className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors cursor-pointer ${addedId === p.id
+                                ? 'bg-emerald-600 text-white'
+                                : 'btn-add-cart'
                                 }`}
                             >
                               {addedId === p.id ? (
@@ -1115,14 +1271,14 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
                 <button
                   type="button"
                   onClick={onResetFilters}
-                  className="flex-1 h-11 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F4F5F7] text-[#17191D] font-bold text-xs uppercase cursor-pointer"
+                  className="flex-1 h-11 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#F4F5F7] text-[#17191D] font-bold text-xs uppercase cursor-pointer"
                 >
                   Limpar
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsMobileFilterOpen(false)}
-                  className="flex-1 h-11 rounded-lg bg-[#D9252A] hover:bg-[#B81D22] text-white font-extrabold text-xs uppercase cursor-pointer"
+                  className="flex-1 h-11 rounded-xl btn-add-cart font-black text-xs uppercase tracking-wide cursor-pointer active:scale-[0.99]"
                 >
                   Ver {matchingProducts.length} Produtos
                 </button>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#202C70" />
+  <title>CEDEP — App de Bolso | Variação 5</title>
+  <meta name="description" content="Variação de design da CEDEP Lubrificantes: experiência mobile-first em formato de aplicativo." />
+  <link rel="icon" type="image/png" href="/images/icon-512.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="./assets/base.css" />
+  <link rel="stylesheet" href="./assets/v5.css" />
+</head>
+<body data-page="v5">
+  <a class="skip-link" href="#app-main">Ir para o conteúdo</a>
+
+  <div class="app-stage">
+    <aside class="pitch">
+      <p class="pitch-kicker">VARIAÇÃO 05 · APP DE BOLSO</p>
+      <h1>O catálogo inteiro<br />na palma da mão.</h1>
+      <p class="pitch-sub">Uma experiência mobile-first de verdade: navegação por abas, busca com sugestões, favoritos e lista de orçamento sempre a um toque.</p>
+      <ul class="pitch-list">
+        <li><span class="ic" data-icon="panel-right"></span><span><b>Bottom navigation</b>Início, catálogo, favoritos e lista.</span></li>
+        <li><span class="ic" data-icon="scan-search"></span><span><b>Busca instantânea</b>Sugestões por produto, marca e SAE.</span></li>
+        <li><span class="ic" data-icon="message-circle"></span><span><b>Checkout no WhatsApp</b>A lista vira orçamento em um toque.</span></li>
+      </ul>
+      <p class="pitch-note">Em telas pequenas, esta variação ocupa a tela inteira. Redimensione a janela para ver o comportamento.</p>
+    </aside>
+
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="app">
+          <div class="app-scroll" id="top">
+            <header class="app-top">
+              <a class="app-brand" href="#top" aria-label="CEDEP — início">
+                <img src="/images/cedep-logo-header.png" alt="CEDEP Lubrificantes" width="180" height="46" />
+              </a>
+              <div class="app-top-actions">
+                <button type="button" class="app-icon-btn" data-open-favorites aria-label="Favoritos">
+                  <span class="ic" data-icon="heart"></span><span class="app-dot" data-fav-count hidden>0</span>
+                </button>
+                <button type="button" class="app-icon-btn" data-open-cart aria-label="Orçamento">
+                  <span class="ic" data-icon="shopping-bag"></span><span class="app-dot" data-cart-count hidden>0</span>
+                </button>
+              </div>
+            </header>
+
+            <main id="app-main">
+              <section class="app-hero">
+                <p class="app-hello">Bem-vindo à CEDEP</p>
+                <h1>Qual é a<br />aplicação de hoje?</h1>
+                <form class="app-search searchbox" role="search" onsubmit="return false">
+                  <span class="search-icon"><span class="ic" data-icon="search"></span></span>
+                  <input class="field" type="search" data-search placeholder="Buscar produto, marca ou SAE" aria-label="Buscar no catálogo" autocomplete="off" />
+                </form>
+                <div class="app-quick">
+                  <button type="button" class="app-chip" data-filter="visc" data-value="5W-30">5W-30</button>
+                  <button type="button" class="app-chip" data-filter="visc" data-value="15W-40">15W-40</button>
+                  <button type="button" class="app-chip" data-filter="visc" data-value="20W-50">20W-50</button>
+                  <button type="button" class="app-chip" data-filter="visc" data-value="ATF">ATF</button>
+                </div>
+              </section>
+
+              <section class="app-block app-cats-block">
+                <div class="app-block-head">
+                  <h2>Categorias</h2>
+                  <a href="#catalogo">Ver todas</a>
+                </div>
+                <div class="app-cats" id="app-cats"></div>
+              </section>
+
+              <section class="app-block">
+                <div class="app-block-head">
+                  <h2>Mais buscados</h2>
+                  <a href="#catalogo">Catálogo</a>
+                </div>
+                <div class="app-rail" data-products="searched" data-mode="compact" data-limit="6"></div>
+              </section>
+
+              <section class="app-review">
+                <div class="app-review-icon"><span class="ic" data-icon="clipboard-check"></span></div>
+                <div>
+                  <b>Revisão da semana?</b>
+                  <p>Junte óleo, filtros e fluidos na lista e peça o orçamento de uma vez.</p>
+                </div>
+                <button type="button" class="btn btn-primary btn-sm" data-goto-catalog>Montar</button>
+              </section>
+
+              <section class="app-block" id="catalogo">
+                <div class="app-block-head">
+                  <h2>Catálogo</h2>
+                  <span class="app-count" data-count-label>19 produtos</span>
+                </div>
+                <div class="app-filter-row">
+                  <button type="button" class="app-filter is-active" data-clear>Todos</button>
+                  <button type="button" class="app-filter" data-filter="category" data-value="oleos-para-motos">Motos</button>
+                  <button type="button" class="app-filter" data-filter="category" data-value="oleos-para-carros">Carros</button>
+                  <button type="button" class="app-filter" data-filter="category" data-value="oleos-pesados-e-engrenagens">Pesados</button>
+                  <button type="button" class="app-filter" data-filter="category" data-value="estetica-automotiva-e-limpeza">Estética</button>
+                </div>
+                <div class="app-grid" data-products="all" data-live data-mode="compact"></div>
+              </section>
+
+              <section class="app-trust">
+                <div><span class="ic" data-icon="badge-check"></span><span><b>Atendimento técnico</b>indicação por aplicação</span></div>
+                <div><span class="ic" data-icon="award"></span><span><b>10 marcas oficiais</b>linhas originais</span></div>
+                <div><span class="ic" data-icon="store"></span><span><b>Desde 1982</b>balcão, frota e oficina</span></div>
+              </section>
+
+              <footer class="app-foot">
+                <p>CEDEP Lubrificantes · Desde 1982</p>
+                <a href="https://wa.me/5573991999147" target="_blank" rel="noopener"><span class="ic" data-icon="message-circle"></span> (73) 99199-9147</a>
+              </footer>
+            </main>
+          </div>
+
+          <nav class="app-tabs" aria-label="Navegação do aplicativo">
+            <a href="#top" class="is-active"><span class="ic" data-icon="store"></span>Início</a>
+            <a href="#catalogo"><span class="ic" data-icon="layout-grid"></span>Catálogo</a>
+            <button type="button" data-open-favorites><span class="ic" data-icon="heart"></span>Favoritos<span class="app-tab-dot" data-fav-count hidden>0</span></button>
+            <button type="button" data-open-cart><span class="ic" data-icon="shopping-bag"></span>Lista<span class="app-tab-dot" data-cart-count hidden>0</span></button>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/icons.js"></script>
+  <script src="./assets/data.js"></script>
+  <script src="./assets/ui.js"></script>
+  <script>
+    (function () {
+      const D = window.CEDEP_DATA;
+      document.getElementById('app-cats').innerHTML = D.categories.slice(0, 8).map((c) => `
+        <button type="button" class="app-cat" data-filter="category" data-value="${c.id}">
+          <span class="app-cat-icon"><span class="ic" data-icon="${c.icon}"></span></span>
+          <span>${c.shortName}</span>
+        </button>`).join('');
+      document.querySelectorAll('[data-icon]').forEach((el) => {
+        if (window.CEDEP_ICONS[el.dataset.icon] && !el.querySelector('svg')) {
+          el.innerHTML = window.icon(el.dataset.icon).replace(/^<span[^>]*>|<\/span>$/g, '');
+        }
+      });
+      document.querySelectorAll('[data-goto-catalog]').forEach((b) => {
+        b.addEventListener('click', () => window.CEDEP.scrollToCatalog());
+      });
+    })();
+  </script>
+</body>
+</html>
