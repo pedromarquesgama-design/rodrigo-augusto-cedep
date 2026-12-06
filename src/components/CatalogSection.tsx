@@ -516,12 +516,11 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
               CEDEP · Catálogo técnico · desde 1982
             </p>
             <h2 className="mt-1.5 text-xl font-extrabold tracking-[-0.02em] text-[#17191D] sm:text-2xl">
-              {activeCategory ? activeCategory.name : 'Tabela completa de produtos'}
+              Tabela completa de produtos
             </h2>
             <p className="mt-1 max-w-2xl text-xs sm:text-sm leading-relaxed text-[#5A5D66]">
-              {activeCategory
-                ? activeCategory.description
-                : 'Consulte por código, marca, viscosidade ou aplicação. Monte a lista e receba a confirmação de disponibilidade e valores pelo WhatsApp.'}
+              Consulte por código, marca, viscosidade ou aplicação. Monte a lista e receba a
+              confirmação de disponibilidade e valores pelo WhatsApp.
             </p>
           </div>
           <p className="font-mono text-[11px] tabular-nums text-[#5A5D66]">

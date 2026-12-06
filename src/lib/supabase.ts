@@ -3,10 +3,21 @@ import { createClient } from '@supabase/supabase-js';
 import type { ContainerStyle, Product } from '../types/product';
 import { CATEGORY_MAP } from '../data/categories';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string;
+const supabaseUrl = (import.meta.env.VITE_SUPABASE_URL as string | undefined)?.trim();
+const supabaseAnonKey = (import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined)?.trim();
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+// Guard against missing or invalid Vite env vars in deployed builds so the app falls back to static PRODUCTS instead of crashing blank.
+function createSafeSupabaseClient() {
+  if (!supabaseUrl || !supabaseAnonKey) return null;
+  try {
+    return createClient(supabaseUrl, supabaseAnonKey);
+  } catch (err) {
+    console.warn('Supabase inválido; usando catálogo local:', err);
+    return null;
+  }
+}
+
+export const supabase = createSafeSupabaseClient();
 
 export interface SupabaseProdutoRow {
   codigo: number;
@@ -186,6 +197,11 @@ export function mapSupabaseRowToProduct(row: SupabaseProdutoRow): Product {
 }
 
 export async function fetchProdutosSupabase(): Promise<Product[]> {
+  if (!supabase) {
+    console.warn('Supabase não configurado (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY ausentes); usando catálogo local.');
+    return [];
+  }
+
   const allRows: SupabaseProdutoRow[] = [];
   const pageSize = 1000;
   let from = 0;
