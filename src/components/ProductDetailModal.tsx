@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { ProductVariation } from '../types/product';
 import { useShop } from '../context/ShopContext';
+import { useBackButtonClose } from '../hooks/useBackButtonClose';
 import { ProductVisual } from './ProductVisual';
 import { getCustomProductImage, getVariationImage } from '../config/productImages';
 
@@ -46,6 +47,8 @@ export const ProductDetailModal: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProduct, setSelectedProduct]);
+
+  useBackButtonClose(Boolean(selectedProduct), () => setSelectedProduct(null));
 
   const fav = selectedProduct ? isFavorite(selectedProduct.id) : false;
   const activeVar = selectedProduct ? selectedVariation || selectedProduct.variations[0] : null;

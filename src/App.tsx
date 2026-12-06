@@ -57,7 +57,8 @@ const StorefrontContent: React.FC = () => {
     if (filters.viscosities.length === 1) params.set('sae', filters.viscosities[0]);
     const qs = params.toString();
     const newUrl = qs ? `${window.location.pathname}?${qs}` : window.location.pathname;
-    window.history.replaceState(null, '', newUrl);
+    // Preserve history.state so open overlay back-button markers survive filter URL updates.
+    window.history.replaceState(window.history.state, '', newUrl);
   }, [filters.categoryId, filters.searchQuery, filters.brands, filters.viscosities]);
 
   const scrollToCatalog = useCallback(() => {

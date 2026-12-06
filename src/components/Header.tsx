@@ -15,6 +15,7 @@ import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
 import { BUSINESS_CONFIG, buildGeneralInquiryWhatsAppUrl } from '../config/business';
 import { useShop } from '../context/ShopContext';
+import { useBackButtonClose } from '../hooks/useBackButtonClose';
 import { CategoryIcon } from './CategoryIcon';
 import { productMatchesSearch } from '../utils/catalogSearch';
 import { Product } from '../types/product';
@@ -52,6 +53,8 @@ export const Header: React.FC<HeaderProps> = ({
   const [isSearchFocused, setIsSearchFocused] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchModalOpen, setIsSearchModalOpen] = useState(false);
+  useBackButtonClose(isMobileMenuOpen, () => setIsMobileMenuOpen(false));
+  useBackButtonClose(isSearchModalOpen, () => setIsSearchModalOpen(false));
   const [isScrolled, setIsScrolled] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
 

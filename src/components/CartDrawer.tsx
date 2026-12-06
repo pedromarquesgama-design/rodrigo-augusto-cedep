@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
+import { useBackButtonClose } from '../hooks/useBackButtonClose';
 import { ProductVisual } from './ProductVisual';
 import {
   buildWhatsAppQuotationMessage,
@@ -52,6 +53,8 @@ export const CartDrawer: React.FC = () => {
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isCartOpen, setIsCartOpen]);
+
+  useBackButtonClose(isCartOpen, () => setIsCartOpen(false));
 
   const generatedMessage = buildWhatsAppQuotationMessage(cartItems, customerNotes);
   const whatsappUrl = buildWhatsAppUrl(generatedMessage);

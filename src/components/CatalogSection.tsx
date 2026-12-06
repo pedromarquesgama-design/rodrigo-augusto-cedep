@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { CATEGORIES, CATEGORY_MAP } from '../data/categories';
 import { useShop } from '../context/ShopContext';
+import { useBackButtonClose } from '../hooks/useBackButtonClose';
 import { FilterState, Product, ProductVariation } from '../types/product';
 import { extractAvailableFacets, filterAndSortProducts, normalizeCompact } from '../utils/catalogSearch';
 import { ProductCard } from './ProductCard';
@@ -41,6 +42,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
 }) => {
   const { products, isLoadingProducts, setSelectedProduct, addToCart } = useShop();
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
+  useBackButtonClose(isMobileFilterOpen, () => setIsMobileFilterOpen(false));
   const [viewMode, setViewMode] = useState<'table' | 'grid'>('grid');
   const [addedId, setAddedId] = useState<string | null>(null);
   const addedTimerRef = useRef<number>();

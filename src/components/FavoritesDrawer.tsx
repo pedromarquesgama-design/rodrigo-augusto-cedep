@@ -2,6 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X, Heart, ShoppingCart, Trash2, ArrowRight, ChevronRight } from 'lucide-react';
 import { useShop } from '../context/ShopContext';
+import { useBackButtonClose } from '../hooks/useBackButtonClose';
 import { ProductVisual } from './ProductVisual';
 
 export const FavoritesDrawer: React.FC = () => {
@@ -14,6 +15,8 @@ export const FavoritesDrawer: React.FC = () => {
     setSelectedProduct,
     setIsCartOpen,
   } = useShop();
+
+  useBackButtonClose(isFavoritesOpen, () => setIsFavoritesOpen(false));
 
   return (
     <AnimatePresence>

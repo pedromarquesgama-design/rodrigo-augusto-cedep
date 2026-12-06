@@ -4,6 +4,7 @@ import { X, Layers, ArrowRight } from 'lucide-react';
 import { CATEGORIES } from '../data/categories';
 import { PRODUCTS } from '../data/products';
 import { useShop } from '../context/ShopContext';
+import { useBackButtonClose } from '../hooks/useBackButtonClose';
 import { CategoryIcon } from './CategoryIcon';
 
 interface MobileCategoryDrawerProps {
@@ -16,6 +17,8 @@ export const MobileCategoryDrawer: React.FC<MobileCategoryDrawerProps> = ({
   onSelectCategory,
 }) => {
   const { isMobileCategoriesOpen, setIsMobileCategoriesOpen } = useShop();
+
+  useBackButtonClose(isMobileCategoriesOpen, () => setIsMobileCategoriesOpen(false));
 
   const handleChoose = (catId: string | null) => {
     onSelectCategory(catId);
